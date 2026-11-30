@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_installment_list" model="ir.ui.view">
+        <field name="name">re.installment.list</field>
+        <field name="model">re.installment</field>
+        <field name="arch" type="xml">
+            <list string="Installments" create="false" edit="false" delete="false"
+                  decoration-danger="is_overdue" decoration-muted="payment_state == 'cancelled'">
+                <header>
+                    <button name="action_create_invoice" type="object" string="Create Invoices"
+                            groups="re_base.group_re_accountant"/>
+                </header>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="unit_id" optional="show"/>
+                <field name="project_id" optional="hide"/>
+                <field name="label"/>
+                <field name="due_date"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="amount_paid" sum="Total Paid"/>
+                <field name="amount_residual" sum="Total Remaining"/>
+                <field name="payment_state" widget="badge"
+                       decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state == 'partial'"
+                       decoration-info="payment_state == 'invoiced'"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="days_overdue" optional="show"/>
+                <field name="move_id" column_invisible="1"/>
+                <button name="action_create_invoice" type="object" string="Invoice" icon="fa-file-text-o"
+                        invisible="payment_state != 'pending'" groups="re_base.group_re_accountant"/>
+                <button name="action_register_payment" type="object" string="Pay" icon="fa-money"
+                        invisible="payment_state not in ('invoiced', 'partial')" groups="re_base.group_re_accountant"/>
+                <button name="action_view_invoice" type="object" string="Open Invoice" icon="fa-external-link"
+                        invisible="not move_id" groups="re_base.group_re_accountant"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_installment_search" model="ir.ui.view">
+        <field name="name">re.installment.search</field>
+        <field name="model">re.installment</field>
+        <field name="arch" type="xml">
+            <search string="Installments">
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="unit_id"/>
+                <field name="project_id"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="to_invoice" string="Due, Not Invoiced"
+                        domain="[('payment_state', '=', 'pending'), ('due_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="open" string="Unpaid" domain="[('payment_state', 'not in', ['paid', 'cancelled'])]"/>
+                <filter name="paid" string="Paid" domain="[('payment_state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="due_date" string="Due Date" date="due_date"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="Payment Status" context="{'group_by': 'payment_state'}"/>
+                    <filter name="group_month" string="Due Month" context="{'group_by': 'due_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_re_installment_pivot" model="ir.ui.view">
+        <field name="name">re.installment.pivot</field>
+        <field name="model">re.installment</field>
+        <field name="arch" type="xml">
+            <pivot string="Collection Analysis">
+                <field name="project_id" type="row"/>
+                <field name="payment_state" type="col"/>
+                <field name="amount" type="measure"/>
+                <field name="amount_residual" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_re_installment_graph" model="ir.ui.view">
+        <field name="name">re.installment.graph</field>
+        <field name="model">re.installment</field>
+        <field name="arch" type="xml">
+            <graph string="Collection" type="bar" stacked="1">
+                <field name="due_date" interval="month"/>
+                <field name="payment_state"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_re_installment" model="ir.actions.act_window">
+        <field name="name">Installments</field>
+        <field name="res_model">re.installment</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_re_collection" name="Collections" parent="re_base.menu_re_root" sequence="15"
+              groups="re_base.group_re_accountant,re_base.group_re_sales_manager"/>
+    <menuitem id="menu_re_installment" name="Installments" parent="menu_re_collection"
+              action="action_re_installment" sequence="10"/>
+    <menuitem id="menu_re_cancellation" name="Cancellations" parent="re_sale.menu_re_sales"
+              action="action_re_cancellation" sequence="30"/>
+    <menuitem id="menu_re_handover" name="Handovers" parent="re_base.menu_re_inventory"
+              action="action_re_handover" sequence="40"/>
+    <menuitem id="menu_re_checklist_item" name="Handover Checklist" parent="re_base.menu_re_config"
+              action="action_re_checklist_item" sequence="30"/>
+</odoo>

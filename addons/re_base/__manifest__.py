@@ -1,0 +1,22 @@
+{
+    "name": "Real Estate - Base",
+    "version": "19.0.1.0.0",
+    "category": "Real Estate",
+    "summary": "Projects, buildings, units and security roles",
+    "author": "Karim Osama",
+    "license": "OPL-1",
+    "depends": ["base", "mail"],
+    "data": [
+        "security/re_groups.xml",
+        "security/ir.model.access.csv",
+        "security/re_rules.xml",
+        "wizard/unit_generate_views.xml",
+        "wizard/settings_views.xml",
+        "views/re_unit_views.xml",
+        "views/re_building_views.xml",
+        "views/re_project_views.xml",
+        "views/menus.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

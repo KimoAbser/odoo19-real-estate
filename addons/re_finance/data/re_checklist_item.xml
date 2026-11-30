@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="checklist_electricity" model="re.checklist.item">
+        <field name="name">Electricity connections and switches</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="checklist_plumbing" model="re.checklist.item">
+        <field name="name">Plumbing, water pressure and drainage</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="checklist_finishing" model="re.checklist.item">
+        <field name="name">Walls, floors and paint</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="checklist_doors" model="re.checklist.item">
+        <field name="name">Doors, windows and locks</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="checklist_meters" model="re.checklist.item">
+        <field name="name">Meter readings recorded</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="checklist_keys" model="re.checklist.item">
+        <field name="name">Keys handed to the customer</field>
+        <field name="sequence">60</field>
+    </record>
+</odoo>

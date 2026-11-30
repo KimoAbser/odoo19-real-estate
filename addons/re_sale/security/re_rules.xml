@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_re_reservation_company" model="ir.rule">
+        <field name="name">Reservation: multi-company</field>
+        <field name="model_id" ref="model_re_reservation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_re_reservation_own" model="ir.rule">
+        <field name="name">Reservation: salesperson sees own documents</field>
+        <field name="model_id" ref="model_re_reservation"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_salesperson'))]"/>
+    </record>
+    <record id="rule_re_reservation_all" model="ir.rule">
+        <field name="name">Reservation: managers, accounting and handover see all</field>
+        <field name="model_id" ref="model_re_reservation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_sales_manager')), (4, ref('re_base.group_re_accountant')), (4, ref('re_base.group_re_engineer'))]"/>
+    </record>
+    <record id="rule_re_contract_company" model="ir.rule">
+        <field name="name">Contract: multi-company</field>
+        <field name="model_id" ref="model_re_contract"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_re_contract_own" model="ir.rule">
+        <field name="name">Contract: salesperson sees own documents</field>
+        <field name="model_id" ref="model_re_contract"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_salesperson'))]"/>
+    </record>
+    <record id="rule_re_contract_all" model="ir.rule">
+        <field name="name">Contract: managers, accounting and handover see all</field>
+        <field name="model_id" ref="model_re_contract"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_sales_manager')), (4, ref('re_base.group_re_accountant')), (4, ref('re_base.group_re_engineer'))]"/>
+    </record>
+    <record id="rule_re_plan_company" model="ir.rule">
+        <field name="name">Payment plan: multi-company</field>
+        <field name="model_id" ref="model_re_payment_plan"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

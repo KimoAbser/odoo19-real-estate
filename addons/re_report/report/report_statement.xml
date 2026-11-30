@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_statement_document">
+        <t t-call="web.external_layout">
+            <t t-set="data" t-value="o._re_statement_data()"/>
+            <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+            <div class="page re_doc">
+                <t t-call="re_report.report_style"/>
+                <h3 class="re_title">Customer Statement - كشف حساب عميل</h3>
+                <h4 class="re_title" t-field="o.name"/>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Total - الإجمالي</th>
+                            <th>Paid - المدفوع</th>
+                            <th>Remaining - المتبقي</th>
+                            <th>Overdue - المتأخر</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="re_num"><span t-out="data['total']" t-options="money"/></td>
+                            <td class="re_num"><span t-out="data['paid']" t-options="money"/></td>
+                            <td class="re_num"><span t-out="data['residual']" t-options="money"/></td>
+                            <td class="re_num"><span t-out="data['overdue']" t-options="money"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="not data['contracts']">No running contracts. - لا توجد عقود سارية.</p>
+                <t t-foreach="data['contracts']" t-as="contract">
+                    <h5>
+                        <span t-field="contract.name"/> - <span t-field="contract.unit_id.code"/>
+                        - <span t-field="contract.project_id.name"/>
+                    </h5>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description - البيان</th>
+                                <th>Due Date - الاستحقاق</th>
+                                <th>Amount - المبلغ</th>
+                                <th>Paid - المدفوع</th>
+                                <th>Remaining - المتبقي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="contract._re_report_schedule_status()" t-as="line">
+                                <tr t-att-style="'color: #b00020;' if line['overdue'] else ''">
+                                    <td>
+                                        <span t-out="line['label_en']"/> - <span t-out="line['label_ar']"/>
+                                    </td>
+                                    <td><span t-out="line['due_date']" t-options="{'widget': 'date'}"/></td>
+                                    <td class="re_num"><span t-out="line['amount']" t-options="money"/></td>
+                                    <td class="re_num"><span t-out="line['paid']" t-options="money"/></td>
+                                    <td class="re_num"><span t-out="line['residual']" t-options="money"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="re_report.report_statement_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

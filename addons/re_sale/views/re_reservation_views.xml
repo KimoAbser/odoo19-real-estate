@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_reservation_list" model="ir.ui.view">
+        <field name="name">re.reservation.list</field>
+        <field name="model">re.reservation</field>
+        <field name="arch" type="xml">
+            <list string="Reservations">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="unit_id"/>
+                <field name="project_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="fee" sum="Total Fees"/>
+                <field name="expiry_date"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-success="state in ('approved', 'converted')"
+                       decoration-danger="state in ('rejected', 'expired', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_reservation_form" model="ir.ui.view">
+        <field name="name">re.reservation.form</field>
+        <field name="model">re.reservation</field>
+        <field name="arch" type="xml">
+            <form string="Reservation">
+                <header>
+                    <button name="action_submit" type="object" string="Submit for Approval" class="btn-primary"
+                            invisible="state != 'draft'" groups="re_base.group_re_salesperson"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'submitted'" groups="re_base.group_re_sales_manager"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'submitted'" groups="re_base.group_re_sales_manager"/>
+                    <button name="action_create_contract" type="object" string="Create Contract" class="btn-primary"
+                            invisible="state != 'approved'" groups="re_base.group_re_salesperson"/>
+                    <button name="action_cancel" type="object" string="Cancel Reservation"
+                            invisible="state not in ('draft', 'submitted', 'approved')"
+                            groups="re_base.group_re_salesperson"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,converted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_contracts" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="contract_count == 0">
+                            <field name="contract_count" widget="statinfo" string="Contracts"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not fee_refund_due">
+                        The reservation fee has to be refunded to the customer.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group name="customer">
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="unit_id" readonly="state != 'draft'"
+                                   domain="[('state', '=', 'available')]" options="{'no_create': True}"/>
+                            <field name="project_id"/>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
+                        </group>
+                        <group name="amounts">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="unit_price"/>
+                            <field name="fee" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="expiry_date" invisible="not expiry_date"/>
+                            <field name="approver_id" invisible="not approver_id"/>
+                        </group>
+                    </group>
+                    <group name="reason" invisible="not reason_id">
+                        <field name="reason_id"/>
+                        <field name="reason_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_re_reservation_search" model="ir.ui.view">
+        <field name="name">re.reservation.search</field>
+        <field name="model">re.reservation</field>
+        <field name="arch" type="xml">
+            <search string="Reservations">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="unit_id"/>
+                <field name="project_id"/>
+                <filter name="mine" string="My Reservations" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="to_approve" string="Waiting Approval" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="refund" string="Fee to Refund" domain="[('fee_refund_due', '=', True)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_re_reservation_pivot" model="ir.ui.view">
+        <field name="name">re.reservation.pivot</field>
+        <field name="model">re.reservation</field>
+        <field name="arch" type="xml">
+            <pivot string="Reservations Analysis">
+                <field name="user_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="fee" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_re_reservation" model="ir.actions.act_window">
+        <field name="name">Reservations</field>
+        <field name="res_model">re.reservation</field>
+        <field name="view_mode">list,form,pivot,activity</field>
+    </record>
+</odoo>

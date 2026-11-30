@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The real estate accountant invoices customers and registers payments. -->
+    <record id="re_base.group_re_accountant" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <record id="rule_re_installment_company" model="ir.rule">
+        <field name="name">Installment: multi-company</field>
+        <field name="model_id" ref="model_re_installment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_re_installment_own" model="ir.rule">
+        <field name="name">Installment: salesperson sees own contracts</field>
+        <field name="model_id" ref="model_re_installment"/>
+        <field name="domain_force">[('contract_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_salesperson'))]"/>
+    </record>
+    <record id="rule_re_installment_all" model="ir.rule">
+        <field name="name">Installment: managers, accounting and handover see all</field>
+        <field name="model_id" ref="model_re_installment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_sales_manager')), (4, ref('re_base.group_re_accountant')), (4, ref('re_base.group_re_engineer'))]"/>
+    </record>
+
+    <record id="rule_re_cancellation_company" model="ir.rule">
+        <field name="name">Cancellation: multi-company</field>
+        <field name="model_id" ref="model_re_cancellation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_re_cancellation_own" model="ir.rule">
+        <field name="name">Cancellation: salesperson sees own contracts</field>
+        <field name="model_id" ref="model_re_cancellation"/>
+        <field name="domain_force">[('contract_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_salesperson'))]"/>
+    </record>
+    <record id="rule_re_cancellation_all" model="ir.rule">
+        <field name="name">Cancellation: managers, accounting and handover see all</field>
+        <field name="model_id" ref="model_re_cancellation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('re_base.group_re_sales_manager')), (4, ref('re_base.group_re_accountant')), (4, ref('re_base.group_re_engineer'))]"/>
+    </record>
+
+    <record id="rule_re_handover_company" model="ir.rule">
+        <field name="name">Handover: multi-company</field>
+        <field name="model_id" ref="model_re_handover"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

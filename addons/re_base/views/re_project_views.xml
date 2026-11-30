@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_project_list" model="ir.ui.view">
+        <field name="name">re.project.list</field>
+        <field name="model">re.project</field>
+        <field name="arch" type="xml">
+            <list string="Projects">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="city"/>
+                <field name="status" widget="badge"/>
+                <field name="unit_count"/>
+                <field name="available_count"/>
+                <field name="sold_percent" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_project_form" model="ir.ui.view">
+        <field name="name">re.project.form</field>
+        <field name="model">re.project</field>
+        <field name="arch" type="xml">
+            <form string="Project">
+                <header>
+                    <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_buildings" type="object" class="oe_stat_button" icon="fa-building">
+                            <field name="building_count" widget="statinfo" string="Buildings"/>
+                        </button>
+                        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-home">
+                            <field name="unit_count" widget="statinfo" string="Units"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Nile Heights"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="city"/>
+                            <field name="state_id" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="available_count"/>
+                            <field name="reserved_count"/>
+                            <field name="sold_count"/>
+                            <field name="sold_percent" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Buildings" name="buildings">
+                            <field name="building_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="floor_count"/>
+                                    <field name="unit_count"/>
+                                    <button name="action_generate_units" type="object" string="Generate Units"
+                                            icon="fa-magic" groups="re_base.group_re_general_manager"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_re_project_kanban" model="ir.ui.view">
+        <field name="name">re.project.kanban</field>
+        <field name="model">re.project</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-4"/>
+                        <div class="text-muted"><field name="city"/></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Units</span>
+                            <field name="unit_count"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Available</span>
+                            <field name="available_count" class="text-success fw-bold"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Sold</span>
+                            <field name="sold_count" class="text-danger fw-bold"/>
+                        </div>
+                        <field name="sold_percent" widget="progressbar"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_re_project_search" model="ir.ui.view">
+        <field name="name">re.project.search</field>
+        <field name="model">re.project</field>
+        <field name="arch" type="xml">
+            <search string="Projects">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="city"/>
+                <filter name="selling" string="Selling" domain="[('status', '=', 'selling')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_re_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">re.project</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

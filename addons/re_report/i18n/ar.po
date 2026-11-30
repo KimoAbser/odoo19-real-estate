@@ -1,0 +1,461 @@
+# Arabic translation of re_report
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/models/re_dashboard.py:0
+msgid "You are not allowed to see the real estate dashboard."
+msgstr "ليس لديك صلاحية لعرض لوحة متابعة العقارات."
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+#: model:ir.model,name:re_report.model_re_dashboard
+msgid "Real Estate Dashboard"
+msgstr "لوحة متابعة العقارات"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Contract"
+msgstr "العقد"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Customer"
+msgstr "العميل"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: re_report
+#. odoo-javascript
+#. odoo-python
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_contract_document
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Project"
+msgstr "المشروع"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_contract_document
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "1-30 days"
+msgstr "1-30 يوم"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "31-60 days"
+msgstr "31-60 يوم"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "61-90 days"
+msgstr "61-90 يوم"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Over 90 days"
+msgstr "أكثر من 90 يوم"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model:ir.model.fields.selection,name:re_report.selection__re_excel_report__report_type__overdue
+msgid "Overdue Aging"
+msgstr "أعمار المتأخرات"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Status"
+msgstr "الحالة"
+
+#. module: re_report
+#. odoo-javascript
+#. odoo-python
+#: code:addons/re_report/static/src/dashboard/dashboard.js:0
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Area (m²)"
+msgstr "المساحة (م²)"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Value"
+msgstr "القيمة"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Building"
+msgstr "المبنى"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Floor"
+msgstr "الدور"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+msgid "Type"
+msgstr "النوع"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_contract_document
+msgid "List Price"
+msgstr "السعر الأساسي"
+
+#. module: re_report
+#. odoo-python
+#: code:addons/re_report/wizard/excel_report.py:0
+#: model_terms:ir.ui.view,arch_db:re_report.report_contract_document
+msgid "Contract Price"
+msgstr "قيمة العقد"
+
+#. module: re_report
+#: model:ir.model,name:re_report.model_re_excel_report
+msgid "Real Estate Excel Reports"
+msgstr "تقارير العقارات Excel"
+
+#. module: re_report
+#: model:ir.model.fields,field_description:re_report.field_re_excel_report__report_type
+msgid "Report"
+msgstr "التقرير"
+
+#. module: re_report
+#: model:ir.model.fields.selection,name:re_report.selection__re_excel_report__report_type__units
+msgid "Unit Status"
+msgstr "حالة الوحدات"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:re_report.field_re_excel_report__project_ids
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: re_report
+#: model:ir.model.fields,field_description:re_report.field_re_excel_report__file_data
+msgid "File"
+msgstr "الملف"
+
+#. module: re_report
+#: model:ir.model.fields,field_description:re_report.field_re_excel_report__file_name
+msgid "File Name"
+msgstr "اسم الملف"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Reservation Fee"
+msgstr "رسوم الحجز"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.report_reservation_document
+msgid "Salesperson"
+msgstr "مسؤول المبيعات"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.report_contract_document
+msgid "Contract Date"
+msgstr "تاريخ العقد"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.report_contract_document
+msgid "Description"
+msgstr "الوصف"
+
+#. module: re_report
+#: model:ir.actions.report,name:re_report.action_report_reservation
+msgid "Reservation Form"
+msgstr "استمارة الحجز"
+
+#. module: re_report
+#: model:ir.actions.report,name:re_report.action_report_contract
+msgid "Sale Contract"
+msgstr "عقد البيع"
+
+#. module: re_report
+#: model:ir.actions.report,name:re_report.action_report_statement
+msgid "Property Statement"
+msgstr "كشف الحساب العقاري"
+
+#. module: re_report
+#: model:ir.actions.act_window,name:re_report.action_re_excel_report
+#: model:ir.ui.menu,name:re_report.menu_re_excel_report
+#: model_terms:ir.ui.view,arch_db:re_report.view_re_excel_report_form
+msgid "Excel Reports"
+msgstr "تقارير Excel"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.view_re_excel_report_form
+msgid "Download"
+msgstr "تحميل"
+
+#. module: re_report
+#: model_terms:ir.ui.view,arch_db:re_report.view_re_excel_report_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: re_report
+#: model:ir.actions.act_window,name:re_report.action_re_units_analysis
+#: model:ir.ui.menu,name:re_report.menu_re_report_units
+msgid "Units Analysis"
+msgstr "تحليل الوحدات"
+
+#. module: re_report
+#: model:ir.actions.act_window,name:re_report.action_re_sales_analysis
+#: model:ir.ui.menu,name:re_report.menu_re_report_sales
+msgid "Sales Analysis"
+msgstr "تحليل المبيعات"
+
+#. module: re_report
+#: model:ir.actions.act_window,name:re_report.action_re_collection_analysis
+#: model:ir.ui.menu,name:re_report.menu_re_report_collection
+msgid "Collection Analysis"
+msgstr "تحليل التحصيل"
+
+#. module: re_report
+#: model:ir.ui.menu,name:re_report.menu_re_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: re_report
+#: model:ir.actions.client,name:re_report.action_re_dashboard
+#: model:ir.ui.menu,name:re_report.menu_re_dashboard
+msgid "Dashboard"
+msgstr "لوحة المتابعة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.js:0
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.js:0
+msgid "Contracts Waiting Approval"
+msgstr "عقود في انتظار الموافقة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.js:0
+msgid "Reservations Waiting Approval"
+msgstr "حجوزات في انتظار الموافقة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.js:0
+msgid "Due Installments"
+msgstr "الأقساط المستحقة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.js:0
+msgid "Overdue Installments"
+msgstr "الأقساط المتأخرة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "All Projects"
+msgstr "كل المشاريع"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Sales Progress"
+msgstr "نسبة المبيعات"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "units sold"
+msgstr "وحدة مباعة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Contracted Sales"
+msgstr "قيمة التعاقدات"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "contracts"
+msgstr "عقد"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Collected of Due"
+msgstr "المحصّل من المستحق"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Collection rate"
+msgstr "نسبة التحصيل"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Due to Date"
+msgstr "المستحق حتى اليوم"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "All collected"
+msgstr "إجمالي المحصّل"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "installments"
+msgstr "قسط"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Available"
+msgstr "متاحة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Reserved"
+msgstr "محجوزة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Sold"
+msgstr "مباعة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Delivered"
+msgstr "مسلّمة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Waiting for Action"
+msgstr "في انتظار إجراء"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Reservations waiting approval"
+msgstr "حجوزات في انتظار الموافقة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Discounts waiting approval"
+msgstr "خصومات في انتظار الموافقة"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Reservations expiring soon"
+msgstr "حجوزات قربت تنتهي"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Nothing is expiring."
+msgstr "لا توجد حجوزات قربت تنتهي."
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Collection by Due Month"
+msgstr "التحصيل حسب شهر الاستحقاق"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Due"
+msgstr "المستحق"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Collected"
+msgstr "المحصّل"
+
+#. module: re_report
+#. odoo-javascript
+#: code:addons/re_report/static/src/dashboard/dashboard.xml:0
+msgid "Sold %"
+msgstr "نسبة المباع"

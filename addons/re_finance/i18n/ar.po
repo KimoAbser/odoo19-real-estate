@@ -1,0 +1,990 @@
+# Arabic translation of re_finance
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_account_move__re_contract_id
+#: model_terms:ir.ui.view,arch_db:re_finance.view_move_form_re_finance
+msgid "Property Contract"
+msgstr "العقد العقاري"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_reject_form
+msgid "Reject Cancellation"
+msgstr "رفض طلب الإلغاء"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Cancellation request waiting for approval"
+msgstr "طلب إلغاء في انتظار الموافقة"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Only pending requests can be deleted."
+msgstr "يمكن حذف الطلبات المعلقة فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "This operation is not allowed in the current status."
+msgstr "العملية غير مسموحة في الحالة الحالية."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Cancellation waiting for accounting settlement"
+msgstr "إلغاء في انتظار التسوية المحاسبية"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "The contract is not active."
+msgstr "العقد غير ساري."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Settlement done. Amount to refund to the customer: %(amount)s %(currency)s"
+msgstr "تمت التسوية. المبلغ المستحق رده للعميل: %(amount)s %(currency)s"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Only an active contract can be cancelled through a request."
+msgstr "يمكن طلب إلغاء العقد الساري فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "The contract of a request cannot be changed."
+msgstr "لا يمكن تغيير العقد في الطلب."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Only a sales manager can change the penalty."
+msgstr "مدير المبيعات فقط يمكنه تغيير الغرامة."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Only pending requests can be modified."
+msgstr "يمكن تعديل الطلبات المعلقة فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Cancellation %(request)s of %(invoice)s"
+msgstr "إلغاء %(request)s للفاتورة %(invoice)s"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_cancellation.py:0
+msgid "Cancellation penalty - %s"
+msgstr "غرامة إلغاء - %s"
+
+#. module: re_finance
+#: model:ir.model,name:re_finance.model_re_cancellation
+msgid "Contract Cancellation"
+msgstr "إلغاء عقد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__name
+#: model:ir.model.fields,field_description:re_finance.field_re_checklist_item__name
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__contract_id
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__contract_id
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__contract_id
+#: model:ir.model.fields,field_description:re_finance.field_re_reschedule__contract_id
+msgid "Contract"
+msgstr "العقد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__contract_user_id
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__contract_user_id
+msgid "Salesperson"
+msgstr "مسؤول المبيعات"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__date
+msgid "Request Date"
+msgstr "تاريخ الطلب"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__reason_id
+msgid "Reason"
+msgstr "السبب"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__note
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__penalty_percent
+msgid "Penalty (%)"
+msgstr "الغرامة (%)"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__penalty_basis
+msgid "Penalty On"
+msgstr "الغرامة محسوبة على"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__amount_paid
+#: model:ir.model.fields.selection,name:re_finance.selection__re_cancellation__penalty_basis__paid
+#: model:ir.model.fields.selection,name:re_finance.selection__re_settings__re_penalty_basis__paid
+#: model:ir.model.fields.selection,name:re_finance.selection__res_company__re_penalty_basis__paid
+msgid "Amount Paid"
+msgstr "المبلغ المدفوع"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_cancellation__penalty_basis__price
+#: model:ir.model.fields.selection,name:re_finance.selection__re_settings__re_penalty_basis__price
+#: model:ir.model.fields.selection,name:re_finance.selection__res_company__re_penalty_basis__price
+msgid "Contract Price"
+msgstr "قيمة العقد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__settled_paid
+msgid "Settled Paid"
+msgstr "المدفوع عند التسوية"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__settled_penalty
+msgid "Settled Penalty"
+msgstr "الغرامة عند التسوية"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__penalty_amount
+msgid "Penalty Amount"
+msgstr "قيمة الغرامة"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__refund_amount
+msgid "Amount to Refund"
+msgstr "المبلغ المستحق الرد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__state
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_cancellation__state__requested
+msgid "Requested"
+msgstr "مطلوب"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_cancellation__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_cancellation__state__done
+msgid "Settled"
+msgstr "تمت التسوية"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_cancellation__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__approver_id
+msgid "Approved By"
+msgstr "اعتمد بواسطة"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__settlement_date
+msgid "Settlement Date"
+msgstr "تاريخ التسوية"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__rejection_note
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation_reject__note
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation__penalty_move_id
+msgid "Penalty Invoice"
+msgstr "فاتورة الغرامة"
+
+#. module: re_finance
+#: model:ir.model.constraint,message:re_finance.constraint_re_cancellation_one_open_per_contract
+msgid "This contract already has a cancellation request."
+msgstr "هذا العقد له طلب إلغاء بالفعل."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/res_company.py:0
+#: model:ir.model.constraint,message:re_finance.constraint_re_cancellation_penalty_range
+msgid "The penalty must be between 0 and 100%."
+msgstr "الغرامة يجب أن تكون بين 0 و100%."
+
+#. module: re_finance
+#: model:ir.model,name:re_finance.model_re_cancellation_reject
+msgid "Reject a Cancellation Request"
+msgstr "رفض طلب إلغاء"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_cancellation_reject__cancellation_id
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Cancellation"
+msgstr "الإلغاء"
+
+#. module: re_finance
+#: model:ir.model,name:re_finance.model_re_checklist_item
+msgid "Handover Checklist Item"
+msgstr "بند فحص التسليم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_checklist_item__sequence
+#: model:ir.model.fields,field_description:re_finance.field_re_handover_line__sequence
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_checklist_item__active
+msgid "Active"
+msgstr "ساري"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_form
+msgid "Cancellation Request"
+msgstr "طلب إلغاء"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+#: model:ir.model.fields,field_description:re_finance.field_re_handover_line__handover_id
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_form
+msgid "Handover"
+msgstr "التسليم"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+#: model:ir.model,name:re_finance.model_re_reschedule
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_reschedule_form
+msgid "Reschedule Installments"
+msgstr "إعادة جدولة الأقساط"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+msgid "There is no due installment left to invoice."
+msgstr "لا توجد أقساط مستحقة غير مفوترة."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+msgid "Workflow fields cannot be changed manually."
+msgstr "لا يمكن تعديل حقول دورة العمل يدويًا."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+msgid "Only draft contracts can be modified."
+msgstr "يمكن تعديل العقود المسودة فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+msgid "The contract price cannot be split with this payment plan."
+msgstr "لا يمكن تقسيم قيمة العقد بنظام السداد المختار."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+msgid "Only a delivered and fully paid contract can be closed."
+msgstr "يمكن إغلاق العقد المسلّم والمسدد بالكامل فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_contract.py:0
+msgid "The reservation fee is higher than the down payment of this plan."
+msgstr "رسوم الحجز أكبر من مقدم نظام السداد."
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_contract__state__delivered
+#: model:ir.model.fields.selection,name:re_finance.selection__re_handover__state__done
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_search_finance
+msgid "Delivered"
+msgstr "مسلّمة"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_contract__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__expected_delivery_date
+msgid "Expected Delivery Date"
+msgstr "تاريخ التسليم المتوقع"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__delivery_date
+msgid "Delivery Date"
+msgstr "تاريخ التسليم"
+
+#. module: re_finance
+#: model:ir.actions.act_window,name:re_finance.action_re_installment
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__installment_ids
+#: model:ir.ui.menu,name:re_finance.menu_re_installment
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Installments"
+msgstr "الأقساط"
+
+#. module: re_finance
+#: model:ir.actions.act_window,name:re_finance.action_re_cancellation
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__cancellation_ids
+#: model:ir.ui.menu,name:re_finance.menu_re_cancellation
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_list
+msgid "Cancellations"
+msgstr "طلبات الإلغاء"
+
+#. module: re_finance
+#: model:ir.actions.act_window,name:re_finance.action_re_handover
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__handover_ids
+#: model:ir.ui.menu,name:re_finance.menu_re_handover
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_list
+msgid "Handovers"
+msgstr "عمليات التسليم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__amount_paid
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__amount_paid
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__payment_state__paid
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_list_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Paid"
+msgstr "المدفوع"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__amount_residual
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__amount_residual
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__amount_overdue
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__is_overdue
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_list_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__overdue_count
+msgid "Overdue Count"
+msgstr "عدد الأقساط المتأخرة"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__paid_percent
+msgid "Collected (%)"
+msgstr "نسبة التحصيل (%)"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_contract__invoice_count
+msgid "Invoice Count"
+msgstr "عدد الفواتير"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "A completed handover cannot be deleted."
+msgstr "لا يمكن حذف تسليم مكتمل."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "Schedule the handover first."
+msgstr "حدد موعد التسليم أولًا."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "A closed handover cannot be modified."
+msgstr "لا يمكن تعديل تسليم مغلق."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "A handover can only be planned for an active contract."
+msgstr "يمكن جدولة التسليم لعقد ساري فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "The contract of a handover cannot be changed."
+msgstr "لا يمكن تغيير العقد في التسليم."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "A cancellation request is pending on this contract."
+msgstr "يوجد طلب إلغاء معلق على هذا العقد."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "Handover is blocked: contract %(contract)s has %(count)s overdue installment(s)."
+msgstr "التسليم موقوف: العقد %(contract)s عليه %(count)s قسط متأخر."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_handover.py:0
+msgid "Complete every checklist item before delivering the unit."
+msgstr "أكمل كل بنود الفحص قبل تسليم الوحدة."
+
+#. module: re_finance
+#: model:ir.model,name:re_finance.model_re_handover
+msgid "Unit Handover"
+msgstr "تسليم وحدة"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__date
+msgid "Scheduled Date"
+msgstr "الموعد المحدد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__done_date
+msgid "Handover Date"
+msgstr "تاريخ التسليم الفعلي"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__engineer_id
+msgid "Engineer"
+msgstr "المهندس"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__checklist_ids
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_form
+msgid "Checklist"
+msgstr "قائمة الفحص"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__progress
+msgid "Progress"
+msgstr "نسبة الإنجاز"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_handover__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_handover__state__scheduled
+msgid "Scheduled"
+msgstr "محدد الموعد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__cancelled
+#: model:ir.model.fields.selection,name:re_finance.selection__re_handover__state__cancelled
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__payment_state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: re_finance
+#: model:ir.model.constraint,message:re_finance.constraint_re_handover_one_open_per_contract
+msgid "This contract already has a handover."
+msgstr "هذا العقد له عملية تسليم بالفعل."
+
+#. module: re_finance
+#: model:ir.model,name:re_finance.model_re_handover_line
+msgid "Handover Checklist Line"
+msgstr "سطر فحص التسليم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover_line__name
+msgid "Item"
+msgstr "البند"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover_line__done
+msgid "Done"
+msgstr "تم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_handover_line__note
+msgid "Remarks"
+msgstr "ملاحظات"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_installment.py:0
+msgid "Invoiced installments cannot be deleted."
+msgstr "لا يمكن حذف الأقساط المفوترة."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_installment.py:0
+msgid "Create the invoice before registering a payment."
+msgstr "أنشئ الفاتورة قبل تسجيل الدفع."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_installment.py:0
+msgid "%s overdue installment(s) to follow up"
+msgstr "%s قسط متأخر للمتابعة"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_installment.py:0
+msgid "%s is cancelled or already invoiced."
+msgstr "%s ملغي أو مفوتر بالفعل."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/re_installment.py:0
+msgid "Only installments of running contracts can be invoiced."
+msgstr "يمكن فوترة أقساط العقود السارية فقط."
+
+#. module: re_finance
+#: model:ir.model,name:re_finance.model_re_installment
+msgid "Contract Installment"
+msgstr "قسط عقد"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__installment_type
+msgid "Type"
+msgstr "النوع"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__installment_type__reservation
+msgid "Reservation Fee"
+msgstr "رسوم الحجز"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__installment_type__down
+msgid "Down Payment"
+msgstr "دفعة المقدم"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__installment_type__installment
+msgid "Installment"
+msgstr "قسط"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__installment_type__delivery
+msgid "Delivery Payment"
+msgstr "دفعة الاستلام"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__label
+msgid "Description"
+msgstr "الوصف"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__due_date
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__move_id
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Invoice"
+msgstr "فوترة"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__payment_state
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Payment Status"
+msgstr "حالة السداد"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__payment_state__pending
+msgid "Not Invoiced"
+msgstr "غير مفوتر"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__payment_state__invoiced
+msgid "Invoiced"
+msgstr "مفوتر"
+
+#. module: re_finance
+#: model:ir.model.fields.selection,name:re_finance.selection__re_installment__payment_state__partial
+msgid "Partially Paid"
+msgstr "مدفوع جزئيًا"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__days_overdue
+msgid "Days Late"
+msgstr "أيام التأخير"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__reminder_sent
+msgid "Reminder Sent"
+msgstr "تم إرسال التذكير"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_installment__overdue_notified
+msgid "Overdue Notified"
+msgstr "تم التنبيه بالتأخير"
+
+#. module: re_finance
+#: model:ir.model.constraint,message:re_finance.constraint_re_installment_amount_positive
+msgid "An installment amount must be positive."
+msgstr "قيمة القسط يجب أن تكون موجبة."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/models/res_company.py:0
+msgid "The reminder delay cannot be negative."
+msgstr "مدة التذكير لا يمكن أن تكون سالبة."
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_settings__re_fee_deducted
+#: model:ir.model.fields,field_description:re_finance.field_res_company__re_fee_deducted
+msgid "Deduct Reservation Fee from Down Payment"
+msgstr "خصم رسوم الحجز من المقدم"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_settings__re_reminder_days
+#: model:ir.model.fields,field_description:re_finance.field_res_company__re_reminder_days
+msgid "Reminder Before Due Date (days)"
+msgstr "التذكير قبل الاستحقاق (بالأيام)"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_settings__re_penalty_percent
+#: model:ir.model.fields,field_description:re_finance.field_res_company__re_penalty_percent
+msgid "Cancellation Penalty (%)"
+msgstr "غرامة الإلغاء (%)"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_settings__re_penalty_basis
+#: model:ir.model.fields,field_description:re_finance.field_res_company__re_penalty_basis
+msgid "Penalty Calculated On"
+msgstr "أساس حساب الغرامة"
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/wizard/reschedule.py:0
+msgid "Only active contracts can be rescheduled."
+msgstr "يمكن إعادة جدولة العقود السارية فقط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/wizard/reschedule.py:0
+msgid "There is no uninvoiced installment to reschedule."
+msgstr "لا توجد أقساط غير مفوترة لإعادة جدولتها."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/wizard/reschedule.py:0
+msgid "The amount is too small for this number of installments."
+msgstr "المبلغ أصغر من أن يقسم على هذا العدد من الأقساط."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/wizard/reschedule.py:0
+msgid "Installments rescheduled by %(user)s: %(count)s installment(s) from %(date)s."
+msgstr "تمت إعادة جدولة الأقساط بواسطة %(user)s: %(count)s قسط بدءًا من %(date)s."
+
+#. module: re_finance
+#. odoo-python
+#: code:addons/re_finance/wizard/reschedule.py:0
+msgid "Enter a valid number of installments and interval."
+msgstr "أدخل عدد أقساط وفترة صحيحين."
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_reschedule__amount
+msgid "Amount to Reschedule"
+msgstr "المبلغ المعاد جدولته"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_reschedule__installment_count
+msgid "Number of Installments"
+msgstr "عدد الأقساط"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_reschedule__interval_months
+msgid "Months Between Installments"
+msgstr "عدد الشهور بين الأقساط"
+
+#. module: re_finance
+#: model:ir.model.fields,field_description:re_finance.field_re_reschedule__first_date
+msgid "First Due Date"
+msgstr "أول تاريخ استحقاق"
+
+#. module: re_finance
+#: model:product.template,name:re_finance.product_installment_product_template
+msgid "Property Installment"
+msgstr "قسط عقاري"
+
+#. module: re_finance
+#: model:product.template,name:re_finance.product_penalty_product_template
+msgid "Contract Cancellation Penalty"
+msgstr "غرامة إلغاء عقد"
+
+#. module: re_finance
+#: model:re.checklist.item,name:re_finance.checklist_electricity
+msgid "Electricity connections and switches"
+msgstr "توصيلات الكهرباء والمفاتيح"
+
+#. module: re_finance
+#: model:re.checklist.item,name:re_finance.checklist_plumbing
+msgid "Plumbing, water pressure and drainage"
+msgstr "السباكة وضغط المياه والصرف"
+
+#. module: re_finance
+#: model:re.checklist.item,name:re_finance.checklist_finishing
+msgid "Walls, floors and paint"
+msgstr "الحوائط والأرضيات والدهانات"
+
+#. module: re_finance
+#: model:re.checklist.item,name:re_finance.checklist_doors
+msgid "Doors, windows and locks"
+msgstr "الأبواب والشبابيك والأقفال"
+
+#. module: re_finance
+#: model:re.checklist.item,name:re_finance.checklist_meters
+msgid "Meter readings recorded"
+msgstr "تسجيل قراءات العدادات"
+
+#. module: re_finance
+#: model:re.checklist.item,name:re_finance.checklist_keys
+msgid "Keys handed to the customer"
+msgstr "تسليم المفاتيح للعميل"
+
+#. module: re_finance
+#: model:mail.template,subject:re_finance.mail_template_installment_reminder
+msgid "Payment reminder - {{ object.contract_id.name }}"
+msgstr "تذكير بموعد السداد - {{ object.contract_id.name }}"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_reschedule_form
+msgid "Only regular installments that are not invoiced yet are replaced. The total stays the same."
+msgstr "يتم استبدال الأقساط الدورية غير المفوترة فقط، ويظل الإجمالي كما هو."
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_reschedule_form
+msgid "Reschedule"
+msgstr "إعادة جدولة"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_reject_form
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_reschedule_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Create Invoices"
+msgstr "إنشاء الفواتير"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Total Paid"
+msgstr "إجمالي المدفوع"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Total Remaining"
+msgstr "إجمالي المتبقي"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Pay"
+msgstr "سداد"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_list
+msgid "Open Invoice"
+msgstr "فتح الفاتورة"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Due, Not Invoiced"
+msgstr "مستحق وغير مفوتر"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Unpaid"
+msgstr "غير مسدد"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_search
+msgid "Due Month"
+msgstr "شهر الاستحقاق"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_pivot
+msgid "Collection Analysis"
+msgstr "تحليل التحصيل"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_installment_graph
+msgid "Collection"
+msgstr "التحصيل"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_form
+msgid "Approve"
+msgstr "موافقة"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_form
+msgid "Settle"
+msgstr "تسوية"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_form
+msgid "Invoices will be reversed and the unit released. Continue?"
+msgstr "سيتم عكس الفواتير وإتاحة الوحدة. متابعة؟"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_cancellation_reject_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_form
+msgid "Confirm Schedule"
+msgstr "تأكيد الموعد"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_form
+msgid "Deliver Unit"
+msgstr "تسليم الوحدة"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_handover_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_checklist_item_list
+msgid "Checklist Items"
+msgstr "بنود الفحص"
+
+#. module: re_finance
+#: model:ir.actions.act_window,name:re_finance.action_re_checklist_item
+#: model:ir.ui.menu,name:re_finance.menu_re_checklist_item
+msgid "Handover Checklist"
+msgstr "قائمة فحص التسليم"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Invoice Due Installments"
+msgstr "فوترة الأقساط المستحقة"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Plan Handover"
+msgstr "جدولة التسليم"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Request Cancellation"
+msgstr "طلب إلغاء"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "Close Contract"
+msgstr "إغلاق العقد"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_form_finance
+msgid "This contract has overdue installments:"
+msgstr "هذا العقد عليه أقساط متأخرة:"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_contract_search_finance
+msgid "With Overdue"
+msgstr "عليها متأخرات"
+
+#. module: re_finance
+#: model_terms:ir.ui.view,arch_db:re_finance.view_re_settings_form_finance
+msgid "Collection and Cancellation"
+msgstr "التحصيل والإلغاء"
+
+#. module: re_finance
+#: model:ir.ui.menu,name:re_finance.menu_re_collection
+msgid "Collections"
+msgstr "التحصيل"

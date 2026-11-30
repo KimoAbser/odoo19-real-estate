@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_re_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">re_report.dashboard</field>
+    </record>
+
+    <menuitem id="menu_re_dashboard" name="Dashboard" parent="re_base.menu_re_root"
+              action="action_re_dashboard" sequence="1"
+              groups="re_base.group_re_sales_manager,re_base.group_re_accountant"/>
+</odoo>

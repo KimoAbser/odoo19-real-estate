@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_re_project_user,re.project user,model_re_project,group_re_user,1,0,0,0
+access_re_project_gm,re.project gm,model_re_project,group_re_general_manager,1,1,1,1
+access_re_building_user,re.building user,model_re_building,group_re_user,1,0,0,0
+access_re_building_gm,re.building gm,model_re_building,group_re_general_manager,1,1,1,1
+access_re_unit_user,re.unit user,model_re_unit,group_re_user,1,0,0,0
+access_re_unit_gm,re.unit gm,model_re_unit,group_re_general_manager,1,1,1,1
+access_re_unit_generate_gm,re.unit.generate gm,model_re_unit_generate,group_re_general_manager,1,1,1,1
+access_re_settings_gm,re.settings gm,model_re_settings,group_re_general_manager,1,1,1,1

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_style" name="Real Estate Report Style">
+        <style>
+            .re_doc { font-family: "DejaVu Sans", "Noto Naskh Arabic", sans-serif; font-size: 12px; }
+            .re_doc table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+            .re_doc th, .re_doc td { border: 1px solid #bbbbbb; padding: 4px 6px; vertical-align: top; }
+            .re_doc th { background-color: #215778; color: #ffffff; }
+            .re_doc .re_title { text-align: center; color: #215778; margin-bottom: 4px; }
+            .re_doc .re_ar { direction: rtl; text-align: right; }
+            .re_doc .re_center { text-align: center; }
+            .re_doc .re_num { text-align: right; white-space: nowrap; }
+            .re_doc .re_label { width: 22%; background-color: #f2f2f2; font-weight: bold; }
+            .re_doc .re_sign td { height: 80px; width: 50%; text-align: center; }
+            .re_doc tr { page-break-inside: avoid; }
+        </style>
+    </template>
+</odoo>

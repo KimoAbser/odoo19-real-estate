@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_contract_form_finance" model="ir.ui.view">
+        <field name="name">re.contract.form.finance</field>
+        <field name="model">re.contract</field>
+        <field name="inherit_id" ref="re_sale.view_re_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_invoice_due" type="object" string="Invoice Due Installments"
+                        invisible="state not in ('active', 'delivered')" groups="re_base.group_re_accountant"/>
+                <button name="action_reschedule" type="object" string="Reschedule"
+                        invisible="state != 'active'"
+                        groups="re_base.group_re_accountant,re_base.group_re_sales_manager"/>
+                <button name="action_plan_handover" type="object" string="Plan Handover"
+                        invisible="state != 'active'" groups="re_base.group_re_engineer"/>
+                <button name="action_request_cancellation" type="object" string="Request Cancellation"
+                        invisible="state != 'active'"
+                        groups="re_base.group_re_salesperson,re_base.group_re_accountant"/>
+                <button name="action_close" type="object" string="Close Contract"
+                        invisible="state != 'delivered'" groups="re_base.group_re_accountant"/>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,waiting,active,delivered,closed</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="invoice_count == 0" groups="re_base.group_re_accountant">
+                    <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@class='oe_title']" position="before">
+                <div class="alert alert-danger" role="alert" invisible="overdue_count == 0">
+                    This contract has overdue installments: <field name="amount_overdue" class="oe_inline fw-bold"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='plan_id']" position="after">
+                <field name="expected_delivery_date" readonly="state != 'draft'"/>
+                <field name="delivery_date" invisible="not delivery_date"/>
+            </xpath>
+            <xpath expr="//group[@name='reason']" position="after">
+                <group name="collection" invisible="state in ('draft', 'waiting')">
+                    <group>
+                        <field name="amount_paid"/>
+                        <field name="amount_residual"/>
+                    </group>
+                    <group>
+                        <field name="overdue_count"/>
+                        <field name="paid_percent" widget="progressbar"/>
+                    </group>
+                </group>
+                <notebook invisible="state in ('draft', 'waiting')">
+                    <page string="Installments" name="installments">
+                        <field name="installment_ids" readonly="1">
+                            <list decoration-danger="is_overdue" decoration-muted="payment_state == 'cancelled'">
+                                <field name="label"/>
+                                <field name="due_date"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <field name="amount" sum="Total"/>
+                                <field name="amount_paid" sum="Paid"/>
+                                <field name="amount_residual" sum="Remaining"/>
+                                <field name="payment_state" widget="badge"
+                                       decoration-success="payment_state == 'paid'"
+                                       decoration-warning="payment_state == 'partial'"
+                                       decoration-info="payment_state == 'invoiced'"/>
+                                <field name="is_overdue" column_invisible="1"/>
+                                <field name="move_id" column_invisible="1"/>
+                                <button name="action_create_invoice" type="object" string="Invoice" icon="fa-file-text-o"
+                                        invisible="payment_state != 'pending'" groups="re_base.group_re_accountant"/>
+                                <button name="action_register_payment" type="object" string="Pay" icon="fa-money"
+                                        invisible="payment_state not in ('invoiced', 'partial')"
+                                        groups="re_base.group_re_accountant"/>
+                                <button name="action_view_invoice" type="object" string="Open Invoice"
+                                        icon="fa-external-link" invisible="not move_id"
+                                        groups="re_base.group_re_accountant"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Handover" name="handover">
+                        <field name="handover_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="engineer_id"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Cancellation" name="cancellation">
+                        <field name="cancellation_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="reason_id"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_re_contract_list_finance" model="ir.ui.view">
+        <field name="name">re.contract.list.finance</field>
+        <field name="model">re.contract</field>
+        <field name="inherit_id" ref="re_sale.view_re_contract_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='price_total']" position="after">
+                <field name="amount_paid" optional="show" sum="Paid"/>
+                <field name="amount_overdue" optional="show" sum="Overdue"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="decoration-success">state in ('active', 'delivered')</attribute>
+                <attribute name="decoration-muted">state == 'closed'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_re_contract_search_finance" model="ir.ui.view">
+        <field name="name">re.contract.search.finance</field>
+        <field name="model">re.contract</field>
+        <field name="inherit_id" ref="re_sale.view_re_contract_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='active_contracts']" position="after">
+                <filter name="delivered" string="Delivered" domain="[('state', '=', 'delivered')]"/>
+                <filter name="with_overdue" string="With Overdue"
+                        domain="[('installment_ids.is_overdue', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+.o_re_dashboard {
+    background-color: $o-gray-100;
+
+    button {
+        border: 0;
+        text-align: start;
+    }
+
+    .o_re_cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+    }
+
+    .o_re_card,
+    .o_re_panel {
+        background-color: $o-view-background-color;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        padding: 1rem;
+    }
+
+    .o_re_panel {
+        height: 100%;
+    }
+
+    .o_re_card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        // Keep the coloured top border set by the utility classes.
+        border-top-style: solid !important;
+    }
+
+    .o_re_card_title,
+    .o_re_card_sub {
+        color: $o-gray-600;
+    }
+
+    .o_re_card_value {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .o_re_tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .o_re_tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 0.5rem;
+        padding: 1rem;
+    }
+
+    .o_re_line {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 1rem;
+        background: transparent;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid $o-gray-200 !important;
+    }
+
+    .o_re_month {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .o_re_month_name {
+        width: 5rem;
+    }
+
+    .o_re_bars {
+        flex: 1;
+    }
+
+    .o_re_bar {
+        height: 0.6rem;
+        border-radius: 0.3rem;
+        margin: 2px 0;
+    }
+
+    .o_re_month_value {
+        min-width: 14rem;
+        text-align: end;
+    }
+
+    .o_re_dot {
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+    }
+}

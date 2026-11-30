@@ -1,0 +1,716 @@
+# Arabic translation of re_sale
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: re_sale
+#: model:ir.model,name:re_sale.model_re_cancel_reason
+#: model:ir.model,name:re_sale.model_re_reason_wizard
+msgid "Rejection / Cancellation Reason"
+msgstr "سبب الرفض / الإلغاء"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_cancel_reason__name
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__name
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__name
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_cancel_reason__sequence
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_cancel_reason__active
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__active
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__state__active
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+msgid "Active"
+msgstr "ساري"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+#: code:addons/re_sale/models/re_reservation.py:0
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__reason_id
+#: model:ir.model.fields,field_description:re_sale.field_re_reason_wizard__reason_id
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__reason_id
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reason_wizard_form
+msgid "Reason"
+msgstr "السبب"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Contracts are created from an approved reservation."
+msgstr "يتم إنشاء العقود من حجز معتمد."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Only draft or cancelled contracts can be deleted."
+msgstr "يمكن حذف العقود المسودة أو الملغاة فقط."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "This operation is not allowed in the current status."
+msgstr "العملية غير مسموحة في الحالة الحالية."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Contract discount waiting for approval"
+msgstr "خصم على عقد في انتظار الموافقة"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "The contract price must be greater than zero."
+msgstr "قيمة العقد يجب أن تكون أكبر من صفر."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "You can only work on your own documents."
+msgstr "يمكنك العمل على مستنداتك فقط."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Select a payment plan first."
+msgstr "اختر نظام السداد أولًا."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Unit %s is not reserved for this contract."
+msgstr "الوحدة %s غير محجوزة لهذا العقد."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Discount rejected by %(user)s: %(reason)s"
+msgstr "تم رفض الخصم بواسطة %(user)s: %(reason)s"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_contract.py:0
+msgid "Only draft contracts can be modified."
+msgstr "يمكن تعديل العقود المسودة فقط."
+
+#. module: re_sale
+#: model:ir.model,name:re_sale.model_re_contract
+msgid "Sale Contract"
+msgstr "عقد البيع"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__reservation_id
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "Reservation"
+msgstr "الحجز"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__partner_id
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__user_id
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__user_id
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "Salesperson"
+msgstr "مسؤول المبيعات"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__date
+msgid "Contract Date"
+msgstr "تاريخ العقد"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__list_price
+msgid "List Price"
+msgstr "السعر الأساسي"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__discount
+msgid "Discount (%)"
+msgstr "الخصم (%)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__discount_amount
+msgid "Discount Amount"
+msgstr "قيمة الخصم"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__price_total
+msgid "Contract Price"
+msgstr "قيمة العقد"
+
+#. module: re_sale
+#: model:ir.model,name:re_sale.model_re_payment_plan
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__plan_id
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_payment_plan_form
+msgid "Payment Plan"
+msgstr "نظام السداد"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__approval_level
+msgid "Required Approval"
+msgstr "الموافقة المطلوبة"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__approval_level__none
+msgid "No Approval"
+msgstr "لا يحتاج موافقة"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__approval_level__manager
+msgid "Sales Manager"
+msgstr "مدير المبيعات"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__approval_level__general
+msgid "General Manager"
+msgstr "المدير العام"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__state
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__state
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__state__draft
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__state__waiting
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__submitted
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "Waiting Approval"
+msgstr "في انتظار الموافقة"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_contract__state__cancelled
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__approver_id
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__approver_id
+msgid "Approved By"
+msgstr "اعتمد بواسطة"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__approval_date
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__approval_date
+msgid "Approval Date"
+msgstr "تاريخ الاعتماد"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_contract__reason_note
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__reason_note
+msgid "Reason Details"
+msgstr "تفاصيل السبب"
+
+#. module: re_sale
+#: model:ir.model.constraint,message:re_sale.constraint_re_contract_one_open_per_reservation
+msgid "This reservation already has a contract."
+msgstr "هذا الحجز له عقد بالفعل."
+
+#. module: re_sale
+#: model:ir.model.constraint,message:re_sale.constraint_re_contract_discount_range
+msgid "The discount must be between 0 and 100."
+msgstr "الخصم يجب أن يكون بين 0 و100."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_payment_plan.py:0
+msgid "Percentages cannot be negative."
+msgstr "النسب لا يمكن أن تكون سالبة."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_payment_plan.py:0
+msgid "Down payment and delivery payment cannot exceed 100%."
+msgstr "المقدم ودفعة الاستلام لا يمكن أن يتجاوزا 100%."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_payment_plan.py:0
+msgid "The number of installments cannot be negative."
+msgstr "عدد الأقساط لا يمكن أن يكون سالبًا."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_payment_plan.py:0
+msgid "Add at least one installment for the remaining amount."
+msgstr "أضف قسطًا واحدًا على الأقل للمبلغ المتبقي."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_payment_plan.py:0
+msgid "Nothing is left to split: set the number of installments to zero."
+msgstr "لا يوجد مبلغ متبقٍ للتقسيط: اجعل عدد الأقساط صفرًا."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_payment_plan.py:0
+msgid "The interval must be at least one month."
+msgstr "الفترة بين الأقساط شهر على الأقل."
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__down_percent
+msgid "Down Payment (%)"
+msgstr "المقدم (%)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__installment_count
+msgid "Number of Installments"
+msgstr "عدد الأقساط"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__interval_months
+msgid "Months Between Installments"
+msgstr "عدد الشهور بين الأقساط"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__delivery_percent
+msgid "Delivery Payment (%)"
+msgstr "دفعة الاستلام (%)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__installment_percent
+msgid "Paid in Installments (%)"
+msgstr "نسبة الأقساط (%)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_payment_plan__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "Only draft reservations can be deleted."
+msgstr "يمكن حذف الحجوزات المسودة فقط."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "Reservation waiting for approval"
+msgstr "حجز في انتظار الموافقة"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "This reservation has expired."
+msgstr "انتهت صلاحية هذا الحجز."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+#: code:addons/re_sale/models/re_unit.py:0
+msgid "Unit %s is not available."
+msgstr "الوحدة %s غير متاحة."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "Unit %s already has an active reservation."
+msgstr "الوحدة %s عليها حجز ساري بالفعل."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "The reservation expired and the unit is available again."
+msgstr "انتهى الحجز وأصبحت الوحدة متاحة من جديد."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_reservation.py:0
+msgid "Only draft reservations can be modified."
+msgstr "يمكن تعديل الحجوزات المسودة فقط."
+
+#. module: re_sale
+#: model:ir.model,name:re_sale.model_re_reservation
+msgid "Unit Reservation"
+msgstr "حجز وحدة"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__unit_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__unit_price
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__fee
+msgid "Reservation Fee"
+msgstr "رسوم الحجز"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ انتهاء الحجز"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__approved
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__converted
+msgid "Converted to Contract"
+msgstr "تحول إلى عقد"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reservation__state__expired
+msgid "Expired"
+msgstr "منتهي"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__fee_refund_due
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "Fee to Refund"
+msgstr "رسوم مستحقة الرد"
+
+#. module: re_sale
+#: model:ir.model.fields,help:re_sale.field_re_reservation__fee_refund_due
+msgid "Set when an approved reservation ends without an active contract."
+msgstr "يُفعّل عند انتهاء حجز معتمد بدون عقد ساري."
+
+#. module: re_sale
+#: model:ir.actions.act_window,name:re_sale.action_re_contract
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__contract_ids
+#: model:ir.model.fields,field_description:re_sale.field_re_unit__contract_ids
+#: model:ir.ui.menu,name:re_sale.menu_re_contract
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_list
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_unit_form_sale
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reservation__contract_count
+#: model:ir.model.fields,field_description:re_sale.field_re_unit__contract_count
+msgid "Contract Count"
+msgstr "عدد العقود"
+
+#. module: re_sale
+#: model:ir.model.constraint,message:re_sale.constraint_re_reservation_one_active_per_unit
+msgid "This unit already has an active reservation."
+msgstr "هذه الوحدة عليها حجز ساري بالفعل."
+
+#. module: re_sale
+#: model:ir.model.constraint,message:re_sale.constraint_re_reservation_fee_positive
+msgid "The reservation fee cannot be negative."
+msgstr "رسوم الحجز لا يمكن أن تكون سالبة."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/re_unit.py:0
+msgid "New Reservation"
+msgstr "حجز جديد"
+
+#. module: re_sale
+#: model:ir.actions.act_window,name:re_sale.action_re_reservation
+#: model:ir.model.fields,field_description:re_sale.field_re_unit__reservation_ids
+#: model:ir.ui.menu,name:re_sale.menu_re_reservation
+#: model_terms:ir.ui.view,arch_db:re_sale.view_partner_form_re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_list
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_unit_form_sale
+msgid "Reservations"
+msgstr "الحجوزات"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_unit__reservation_count
+msgid "Reservation Count"
+msgstr "عدد الحجوزات"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/res_company.py:0
+msgid "A reservation must stay valid for at least one day."
+msgstr "مدة صلاحية الحجز يوم على الأقل."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/models/res_company.py:0
+msgid "Discount limits must be between 0 and 100, and the first limit cannot exceed the sales manager limit."
+msgstr "حدود الخصم بين 0 و100، والحد الأول لا يتجاوز حد مدير المبيعات."
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_settings__re_reservation_days
+#: model:ir.model.fields,field_description:re_sale.field_res_company__re_reservation_days
+msgid "Reservation Validity (days)"
+msgstr "صلاحية الحجز (بالأيام)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_settings__re_discount_manager_limit
+#: model:ir.model.fields,field_description:re_sale.field_res_company__re_discount_manager_limit
+msgid "Discount Without Approval (%)"
+msgstr "خصم بدون موافقة (%)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_settings__re_discount_gm_limit
+#: model:ir.model.fields,field_description:re_sale.field_res_company__re_discount_gm_limit
+msgid "Sales Manager Discount Limit (%)"
+msgstr "حد خصم مدير المبيعات (%)"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_settings__re_default_reservation_fee
+#: model:ir.model.fields,field_description:re_sale.field_res_company__re_default_reservation_fee
+msgid "Default Reservation Fee"
+msgstr "رسوم الحجز الافتراضية"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_res_partner__re_reservation_count
+msgid "Re Reservation Count"
+msgstr "عدد حجوزات العقارات"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_res_partner__re_contract_count
+msgid "Re Contract Count"
+msgstr "عدد عقود العقارات"
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/wizard/reason_wizard.py:0
+msgid "This operation is not supported."
+msgstr "العملية غير مدعومة."
+
+#. module: re_sale
+#. odoo-python
+#: code:addons/re_sale/wizard/reason_wizard.py:0
+msgid "The document no longer exists."
+msgstr "المستند لم يعد موجودًا."
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reason_wizard__res_model
+msgid "Res Model"
+msgstr "نوع المستند"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reason_wizard__res_id
+msgid "Res"
+msgstr "المستند"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reason_wizard__operation
+msgid "Operation"
+msgstr "العملية"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reason_wizard__operation__reject
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: re_sale
+#: model:ir.model.fields.selection,name:re_sale.selection__re_reason_wizard__operation__cancel
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: re_sale
+#: model:ir.model.fields,field_description:re_sale.field_re_reason_wizard__note
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: re_sale
+#: model:re.cancel.reason,name:re_sale.reason_customer_request
+msgid "Customer request"
+msgstr "طلب العميل"
+
+#. module: re_sale
+#: model:re.cancel.reason,name:re_sale.reason_payment_default
+msgid "Payment default"
+msgstr "تعثر في السداد"
+
+#. module: re_sale
+#: model:re.cancel.reason,name:re_sale.reason_incomplete_documents
+msgid "Incomplete documents"
+msgstr "مستندات غير مكتملة"
+
+#. module: re_sale
+#: model:re.cancel.reason,name:re_sale.reason_discount_not_accepted
+msgid "Discount not accepted"
+msgstr "الخصم غير مقبول"
+
+#. module: re_sale
+#: model:re.cancel.reason,name:re_sale.reason_other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reason_wizard_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reason_wizard_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: re_sale
+#: model:ir.actions.act_window,name:re_sale.action_re_payment_plan
+#: model:ir.ui.menu,name:re_sale.menu_re_payment_plan
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_payment_plan_list
+msgid "Payment Plans"
+msgstr "أنظمة السداد"
+
+#. module: re_sale
+#: model:ir.ui.menu,name:re_sale.menu_re_cancel_reason
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_cancel_reason_list
+msgid "Reasons"
+msgstr "الأسباب"
+
+#. module: re_sale
+#: model:ir.actions.act_window,name:re_sale.action_re_cancel_reason
+msgid "Rejection and Cancellation Reasons"
+msgstr "أسباب الرفض والإلغاء"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_list
+msgid "Total Fees"
+msgstr "إجمالي الرسوم"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "Submit for Approval"
+msgstr "إرسال للموافقة"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "Approve"
+msgstr "موافقة"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "Create Contract"
+msgstr "إنشاء العقد"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "Cancel Reservation"
+msgstr "إلغاء الحجز"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_form
+msgid "The reservation fee has to be refunded to the customer."
+msgstr "رسوم الحجز مستحقة الرد للعميل."
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "My Reservations"
+msgstr "حجوزاتي"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_reservation_pivot
+msgid "Reservations Analysis"
+msgstr "تحليل الحجوزات"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+msgid "Contract"
+msgstr "العقد"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+msgid "Confirm Contract"
+msgstr "تأكيد العقد"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+msgid "Approve Discount"
+msgstr "اعتماد الخصم"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+msgid "Reject Discount"
+msgstr "رفض الخصم"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_form
+msgid "This discount needs approval before the contract is activated."
+msgstr "هذا الخصم يحتاج موافقة قبل تفعيل العقد."
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+msgid "My Contracts"
+msgstr "عقودي"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_pivot
+msgid "Sales Analysis"
+msgstr "تحليل المبيعات"
+
+#. module: re_sale
+#: model:ir.ui.menu,name:re_sale.menu_re_sales
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_contract_graph
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_settings_form_sale
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_re_unit_form_sale
+msgid "Reserve"
+msgstr "احجز"
+
+#. module: re_sale
+#: model_terms:ir.ui.view,arch_db:re_sale.view_partner_form_re_sale
+msgid "Property Contracts"
+msgstr "العقود العقارية"

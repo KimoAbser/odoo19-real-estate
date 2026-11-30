@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_re_plan_user,re.payment.plan user,model_re_payment_plan,re_base.group_re_user,1,0,0,0
+access_re_plan_gm,re.payment.plan gm,model_re_payment_plan,re_base.group_re_general_manager,1,1,1,1
+access_re_reason_user,re.cancel.reason user,model_re_cancel_reason,re_base.group_re_user,1,0,0,0
+access_re_reason_gm,re.cancel.reason gm,model_re_cancel_reason,re_base.group_re_general_manager,1,1,1,1
+access_re_reservation_sales,re.reservation sales,model_re_reservation,re_base.group_re_salesperson,1,1,1,1
+access_re_reservation_accountant,re.reservation accountant,model_re_reservation,re_base.group_re_accountant,1,0,0,0
+access_re_reservation_engineer,re.reservation engineer,model_re_reservation,re_base.group_re_engineer,1,0,0,0
+access_re_contract_sales,re.contract sales,model_re_contract,re_base.group_re_salesperson,1,1,0,0
+access_re_contract_accountant,re.contract accountant,model_re_contract,re_base.group_re_accountant,1,0,0,0
+access_re_contract_engineer,re.contract engineer,model_re_contract,re_base.group_re_engineer,1,0,0,0
+access_re_contract_gm,re.contract gm,model_re_contract,re_base.group_re_general_manager,1,1,1,1
+access_re_reason_wizard_sales,re.reason.wizard sales,model_re_reason_wizard,re_base.group_re_salesperson,1,1,1,1

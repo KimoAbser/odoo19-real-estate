@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_re_sale" model="ir.ui.view">
+        <field name="name">res.partner.form.re.sale</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_re_reservations" type="object" class="oe_stat_button" icon="fa-bookmark"
+                        groups="re_base.group_re_salesperson,re_base.group_re_accountant,re_base.group_re_engineer">
+                    <field name="re_reservation_count" widget="statinfo" string="Reservations"/>
+                </button>
+                <button name="action_view_re_contracts" type="object" class="oe_stat_button" icon="fa-home"
+                        groups="re_base.group_re_salesperson,re_base.group_re_accountant,re_base.group_re_engineer">
+                    <field name="re_contract_count" widget="statinfo" string="Property Contracts"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

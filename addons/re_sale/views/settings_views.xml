@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_settings_form_sale" model="ir.ui.view">
+        <field name="name">re.settings.form.sale</field>
+        <field name="model">re.settings</field>
+        <field name="inherit_id" ref="re_base.view_re_settings_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='settings']" position="inside">
+                <group string="Sales" name="sales">
+                    <field name="currency_id" invisible="1"/>
+                    <field name="re_reservation_days"/>
+                    <field name="re_default_reservation_fee"/>
+                    <field name="re_discount_manager_limit"/>
+                    <field name="re_discount_gm_limit"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

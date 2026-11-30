@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_contract_list" model="ir.ui.view">
+        <field name="name">re.contract.list</field>
+        <field name="model">re.contract</field>
+        <field name="arch" type="xml">
+            <list string="Contracts" create="false">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="unit_id"/>
+                <field name="project_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="list_price" optional="hide"/>
+                <field name="discount" optional="show"/>
+                <field name="price_total" sum="Total"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'waiting'"
+                       decoration-success="state == 'active'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_contract_form" model="ir.ui.view">
+        <field name="name">re.contract.form</field>
+        <field name="model">re.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contract" create="false">
+                <header>
+                    <button name="action_submit" type="object" string="Confirm Contract" class="btn-primary"
+                            invisible="state != 'draft'" groups="re_base.group_re_salesperson"/>
+                    <button name="action_approve" type="object" string="Approve Discount" class="btn-primary"
+                            invisible="state != 'waiting'" groups="re_base.group_re_sales_manager"/>
+                    <button name="action_reject_discount" type="object" string="Reject Discount"
+                            invisible="state != 'waiting'" groups="re_base.group_re_sales_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'waiting')" groups="re_base.group_re_salesperson"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,waiting,active"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_reservation" type="object" class="oe_stat_button" icon="fa-bookmark">
+                            <span class="o_stat_text">Reservation</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="state != 'draft' or approval_level == 'none'">
+                        This discount needs approval before the contract is activated.
+                    </div>
+                    <group>
+                        <group name="parties">
+                            <field name="partner_id"/>
+                            <field name="unit_id"/>
+                            <field name="project_id"/>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                        <group name="pricing">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="reservation_id" invisible="1"/>
+                            <field name="list_price"/>
+                            <field name="discount" readonly="state != 'draft'"/>
+                            <field name="discount_amount"/>
+                            <field name="price_total" class="fw-bold"/>
+                            <field name="plan_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="approval_level" invisible="approval_level == 'none'"/>
+                            <field name="approver_id" invisible="not approver_id"/>
+                        </group>
+                    </group>
+                    <group name="reason" invisible="not reason_id">
+                        <field name="reason_id"/>
+                        <field name="reason_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_re_contract_search" model="ir.ui.view">
+        <field name="name">re.contract.search</field>
+        <field name="model">re.contract</field>
+        <field name="arch" type="xml">
+            <search string="Contracts">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="unit_id"/>
+                <field name="project_id"/>
+                <filter name="mine" string="My Contracts" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="waiting" string="Waiting Approval" domain="[('state', '=', 'waiting')]"/>
+                <filter name="active_contracts" string="Active" domain="[('state', '=', 'active')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_re_contract_pivot" model="ir.ui.view">
+        <field name="name">re.contract.pivot</field>
+        <field name="model">re.contract</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Analysis">
+                <field name="project_id" type="row"/>
+                <field name="date" type="col" interval="month"/>
+                <field name="price_total" type="measure"/>
+                <field name="discount_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_re_contract_graph" model="ir.ui.view">
+        <field name="name">re.contract.graph</field>
+        <field name="model">re.contract</field>
+        <field name="arch" type="xml">
+            <graph string="Sales" type="bar">
+                <field name="date" interval="month"/>
+                <field name="price_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_re_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">re.contract</field>
+        <field name="view_mode">list,form,pivot,graph,activity</field>
+    </record>
+</odoo>

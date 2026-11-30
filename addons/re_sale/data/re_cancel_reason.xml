@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="reason_customer_request" model="re.cancel.reason">
+        <field name="name">Customer request</field>
+    </record>
+    <record id="reason_payment_default" model="re.cancel.reason">
+        <field name="name">Payment default</field>
+    </record>
+    <record id="reason_incomplete_documents" model="re.cancel.reason">
+        <field name="name">Incomplete documents</field>
+    </record>
+    <record id="reason_discount_not_accepted" model="re.cancel.reason">
+        <field name="name">Discount not accepted</field>
+    </record>
+    <record id="reason_other" model="re.cancel.reason">
+        <field name="name">Other</field>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

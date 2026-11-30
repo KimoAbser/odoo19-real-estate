@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_contract_document">
+        <t t-call="web.external_layout">
+            <div class="page re_doc">
+                <t t-call="re_report.report_style"/>
+                <table>
+                    <tr>
+                        <td style="border: 0; width: 75%;">
+                            <h3 class="re_title">Property Sale Contract - عقد بيع وحدة عقارية</h3>
+                            <h4 class="re_title" t-field="o.name"/>
+                            <div class="re_center" t-if="o.state in ('draft', 'waiting')">DRAFT - مسودة</div>
+                            <div class="re_center" t-if="o.state == 'cancelled'">CANCELLED - ملغي</div>
+                        </td>
+                        <td style="border: 0;" class="re_center">
+                            <img t-att-src="o._re_qr_image()" style="width: 110px; height: 110px;" alt="QR"/>
+                        </td>
+                    </tr>
+                </table>
+                <table>
+                    <tr>
+                        <td class="re_label">Seller</td>
+                        <td class="re_center"><span t-field="o.company_id.name"/></td>
+                        <td class="re_label re_ar">البائع</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Buyer</td>
+                        <td class="re_center"><span t-field="o.partner_id.name"/></td>
+                        <td class="re_label re_ar">المشتري</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Contract Date</td>
+                        <td class="re_center"><span t-field="o.date"/></td>
+                        <td class="re_label re_ar">تاريخ العقد</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Project</td>
+                        <td class="re_center"><span t-field="o.project_id.name"/></td>
+                        <td class="re_label re_ar">المشروع</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Unit</td>
+                        <td class="re_center">
+                            <span t-field="o.unit_id.code"/> (<span t-field="o.unit_id.area"/> m²)
+                        </td>
+                        <td class="re_label re_ar">الوحدة</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">List Price</td>
+                        <td class="re_center"><span t-field="o.list_price"/></td>
+                        <td class="re_label re_ar">السعر الأساسي</td>
+                    </tr>
+                    <tr t-if="o.discount">
+                        <td class="re_label">Discount</td>
+                        <td class="re_center">
+                            <span t-field="o.discount_amount"/> (<span t-field="o.discount"/>%)
+                        </td>
+                        <td class="re_label re_ar">الخصم</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Contract Price</td>
+                        <td class="re_center"><strong t-field="o.price_total"/></td>
+                        <td class="re_label re_ar">قيمة العقد</td>
+                    </tr>
+                    <tr t-if="o.expected_delivery_date">
+                        <td class="re_label">Expected Delivery</td>
+                        <td class="re_center"><span t-field="o.expected_delivery_date"/></td>
+                        <td class="re_label re_ar">موعد التسليم المتوقع</td>
+                    </tr>
+                </table>
+
+                <table>
+                    <tr>
+                        <td style="width: 50%;">
+                            <p>1. The seller sells to the buyer the unit described above for the contract price.</p>
+                            <p>2. The buyer pays the price according to the payment schedule below.</p>
+                            <p>3. The unit is delivered once no payment is overdue.</p>
+                            <p>4. Cancellation is subject to the penalty agreed with the seller.</p>
+                        </td>
+                        <td class="re_ar">
+                            <p>١. يبيع الطرف البائع للمشتري الوحدة الموضحة أعلاه بقيمة العقد.</p>
+                            <p>٢. يلتزم المشتري بسداد القيمة طبقًا لجدول السداد التالي.</p>
+                            <p>٣. يتم تسليم الوحدة بشرط عدم وجود أي دفعات متأخرة.</p>
+                            <p>٤. يخضع إلغاء العقد للغرامة المتفق عليها مع البائع.</p>
+                        </td>
+                    </tr>
+                </table>
+
+                <h5 class="re_title">Payment Schedule - جدول السداد</h5>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th class="re_center">Due Date - تاريخ الاستحقاق</th>
+                            <th class="re_num">Amount - المبلغ</th>
+                            <th class="re_ar">البيان</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o._re_report_schedule()" t-as="line">
+                            <td><span t-out="line['label_en']"/></td>
+                            <td class="re_center"><span t-out="line['due_date']" t-options="{'widget': 'date'}"/></td>
+                            <td class="re_num">
+                                <span t-out="line['amount']"
+                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </td>
+                            <td class="re_ar"><span t-out="line['label_ar']"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="re_sign">
+                    <tr>
+                        <td>Buyer Signature - توقيع المشتري</td>
+                        <td>Seller Signature - توقيع البائع</td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="re_report.report_contract_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

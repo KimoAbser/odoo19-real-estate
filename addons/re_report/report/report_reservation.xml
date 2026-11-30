@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_reservation_document">
+        <t t-call="web.external_layout">
+            <div class="page re_doc">
+                <t t-call="re_report.report_style"/>
+                <h3 class="re_title">Reservation Form - استمارة حجز</h3>
+                <h4 class="re_title" t-field="o.name"/>
+                <table>
+                    <tr>
+                        <td class="re_label">Customer</td>
+                        <td class="re_center"><span t-field="o.partner_id.name"/></td>
+                        <td class="re_label re_ar">العميل</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Phone</td>
+                        <td class="re_center"><span t-field="o.partner_id.phone"/></td>
+                        <td class="re_label re_ar">الهاتف</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Project</td>
+                        <td class="re_center"><span t-field="o.project_id.name"/></td>
+                        <td class="re_label re_ar">المشروع</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Unit</td>
+                        <td class="re_center"><span t-field="o.unit_id.code"/></td>
+                        <td class="re_label re_ar">الوحدة</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Floor</td>
+                        <td class="re_center"><span t-field="o.unit_id.floor"/></td>
+                        <td class="re_label re_ar">الدور</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Area (m²)</td>
+                        <td class="re_center"><span t-field="o.unit_id.area"/></td>
+                        <td class="re_label re_ar">المساحة</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Unit Price</td>
+                        <td class="re_center"><span t-field="o.unit_price"/></td>
+                        <td class="re_label re_ar">سعر الوحدة</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Reservation Fee</td>
+                        <td class="re_center"><span t-field="o.fee"/></td>
+                        <td class="re_label re_ar">رسوم الحجز</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Date</td>
+                        <td class="re_center"><span t-field="o.date"/></td>
+                        <td class="re_label re_ar">التاريخ</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Valid Until</td>
+                        <td class="re_center"><span t-field="o.expiry_date"/></td>
+                        <td class="re_label re_ar">ساري حتى</td>
+                    </tr>
+                    <tr>
+                        <td class="re_label">Salesperson</td>
+                        <td class="re_center"><span t-field="o.user_id.name"/></td>
+                        <td class="re_label re_ar">مسؤول المبيعات</td>
+                    </tr>
+                </table>
+                <table class="re_sign">
+                    <tr>
+                        <td>Customer Signature - توقيع العميل</td>
+                        <td>Company Signature - توقيع الشركة</td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_reservation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="re_report.report_reservation_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

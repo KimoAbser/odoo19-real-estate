@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_unit_form_sale" model="ir.ui.view">
+        <field name="name">re.unit.form.sale</field>
+        <field name="model">re.unit</field>
+        <field name="inherit_id" ref="re_base.view_re_unit_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <button name="action_reserve" type="object" string="Reserve" class="btn-primary"
+                        invisible="state != 'available'" groups="re_base.group_re_salesperson"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_reservations" type="object" class="oe_stat_button" icon="fa-bookmark"
+                        groups="re_base.group_re_salesperson,re_base.group_re_accountant,re_base.group_re_engineer">
+                    <field name="reservation_count" widget="statinfo" string="Reservations"/>
+                </button>
+                <button name="action_view_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        groups="re_base.group_re_salesperson,re_base.group_re_accountant,re_base.group_re_engineer">
+                    <field name="contract_count" widget="statinfo" string="Contracts"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

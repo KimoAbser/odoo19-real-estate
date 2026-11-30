@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_re_installment_user,re.installment group_re_user,model_re_installment,re_base.group_re_user,1,0,0,0
+access_re_cancellation_salesperson,re.cancellation group_re_salesperson,model_re_cancellation,re_base.group_re_salesperson,1,1,1,1
+access_re_cancellation_accountant,re.cancellation group_re_accountant,model_re_cancellation,re_base.group_re_accountant,1,1,1,1
+access_re_cancellation_engineer,re.cancellation group_re_engineer,model_re_cancellation,re_base.group_re_engineer,1,0,0,0
+access_re_cancellation_reject_sales_manager,re.cancellation.reject group_re_sales_manager,model_re_cancellation_reject,re_base.group_re_sales_manager,1,1,1,1
+access_re_handover_user,re.handover group_re_user,model_re_handover,re_base.group_re_user,1,0,0,0
+access_re_handover_engineer,re.handover group_re_engineer,model_re_handover,re_base.group_re_engineer,1,1,1,1
+access_re_handover_line_user,re.handover.line group_re_user,model_re_handover_line,re_base.group_re_user,1,0,0,0
+access_re_handover_line_engineer,re.handover.line group_re_engineer,model_re_handover_line,re_base.group_re_engineer,1,1,1,1
+access_re_checklist_item_user,re.checklist.item group_re_user,model_re_checklist_item,re_base.group_re_user,1,0,0,0
+access_re_checklist_item_general_manager,re.checklist.item group_re_general_manager,model_re_checklist_item,re_base.group_re_general_manager,1,1,1,1
+access_re_reschedule_accountant,re.reschedule group_re_accountant,model_re_reschedule,re_base.group_re_accountant,1,1,1,1
+access_re_reschedule_sales_manager,re.reschedule group_re_sales_manager,model_re_reschedule,re_base.group_re_sales_manager,1,1,1,1

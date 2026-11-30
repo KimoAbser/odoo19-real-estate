@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_unit_list" model="ir.ui.view">
+        <field name="name">re.unit.list</field>
+        <field name="model">re.unit</field>
+        <field name="arch" type="xml">
+            <list string="Units" decoration-muted="state == 'delivered'">
+                <field name="code"/>
+                <field name="project_id"/>
+                <field name="building_id"/>
+                <field name="floor"/>
+                <field name="unit_type"/>
+                <field name="bedrooms" optional="hide"/>
+                <field name="area" sum="Total Area"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price" sum="Total Value"/>
+                <field name="price_per_meter" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-warning="state == 'reserved'"
+                       decoration-danger="state == 'sold'"
+                       decoration-info="state == 'delivered'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_unit_form" model="ir.ui.view">
+        <field name="name">re.unit.form</field>
+        <field name="model">re.unit</field>
+        <field name="arch" type="xml">
+            <form string="Unit">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="available,reserved,sold,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code" placeholder="e.g. NH-A-101"/></h1>
+                    </div>
+                    <group>
+                        <group name="location">
+                            <field name="building_id" options="{'no_create': True}"/>
+                            <field name="project_id"/>
+                            <field name="floor"/>
+                            <field name="unit_type"/>
+                            <field name="bedrooms"/>
+                        </group>
+                        <group name="pricing">
+                            <field name="area"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="price"/>
+                            <field name="price_per_meter"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_re_unit_kanban" model="ir.ui.view">
+        <field name="name">re.unit.kanban</field>
+        <field name="model">re.unit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="false" records_draggable="false">
+                <field name="state"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="o_re_unit_card border-start border-4 ps-2 #{record.state.raw_value == 'available' ? 'border-success' : record.state.raw_value == 'reserved' ? 'border-warning' : record.state.raw_value == 'sold' ? 'border-danger' : 'border-info'}">
+                            <field name="code" class="fw-bold fs-5"/>
+                            <field name="building_id" class="text-muted"/>
+                            <div class="d-flex justify-content-between">
+                                <field name="unit_type"/>
+                                <field name="area"/>
+                            </div>
+                            <field name="price" widget="monetary" class="fw-bold"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'available'"
+                                   decoration-warning="state == 'reserved'"
+                                   decoration-danger="state == 'sold'"
+                                   decoration-info="state == 'delivered'"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_re_unit_pivot" model="ir.ui.view">
+        <field name="name">re.unit.pivot</field>
+        <field name="model">re.unit</field>
+        <field name="arch" type="xml">
+            <pivot string="Units Analysis">
+                <field name="project_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="price" type="measure"/>
+                <field name="area" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_re_unit_graph" model="ir.ui.view">
+        <field name="name">re.unit.graph</field>
+        <field name="model">re.unit</field>
+        <field name="arch" type="xml">
+            <graph string="Units" type="bar" stacked="1">
+                <field name="project_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_re_unit_search" model="ir.ui.view">
+        <field name="name">re.unit.search</field>
+        <field name="model">re.unit</field>
+        <field name="arch" type="xml">
+            <search string="Units">
+                <field name="code"/>
+                <field name="project_id"/>
+                <field name="building_id"/>
+                <filter name="available" string="Available" domain="[('state', '=', 'available')]"/>
+                <filter name="reserved" string="Reserved" domain="[('state', '=', 'reserved')]"/>
+                <filter name="sold" string="Sold" domain="[('state', '=', 'sold')]"/>
+                <filter name="delivered" string="Delivered" domain="[('state', '=', 'delivered')]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_building" string="Building" context="{'group_by': 'building_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'unit_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_re_unit" model="ir.actions.act_window">
+        <field name="name">Units</field>
+        <field name="res_model">re.unit</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No units yet</p>
+            <p>Open a building and use "Generate Units" to create them in bulk.</p>
+        </field>
+    </record>
+</odoo>

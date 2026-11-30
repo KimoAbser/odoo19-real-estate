@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_cancellation_list" model="ir.ui.view">
+        <field name="name">re.cancellation.list</field>
+        <field name="model">re.cancellation</field>
+        <field name="arch" type="xml">
+            <list string="Cancellations">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="reason_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_paid"/>
+                <field name="penalty_amount"/>
+                <field name="refund_amount"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'requested'"
+                       decoration-info="state == 'approved'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_cancellation_form" model="ir.ui.view">
+        <field name="name">re.cancellation.form</field>
+        <field name="model">re.cancellation</field>
+        <field name="arch" type="xml">
+            <form string="Cancellation Request">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'requested' or not id" groups="re_base.group_re_sales_manager"/>
+                    <button name="action_settle" type="object" string="Settle" class="btn-primary"
+                            invisible="state != 'approved'" groups="re_base.group_re_accountant"
+                            confirm="Invoices will be reversed and the unit released. Continue?"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state not in ('requested', 'approved') or not id"
+                            groups="re_base.group_re_sales_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,approved,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group name="contract">
+                            <field name="contract_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="partner_id"/>
+                            <field name="unit_id"/>
+                            <field name="date" readonly="state != 'requested'"/>
+                            <field name="reason_id" readonly="state != 'requested'" options="{'no_create': True}"/>
+                        </group>
+                        <group name="settlement">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="penalty_percent" readonly="state != 'requested'"/>
+                            <field name="penalty_basis" readonly="state != 'requested'"/>
+                            <field name="amount_paid"/>
+                            <field name="penalty_amount"/>
+                            <field name="refund_amount" class="fw-bold"/>
+                            <field name="approver_id" invisible="not approver_id"/>
+                            <field name="settlement_date" invisible="not settlement_date"/>
+                            <field name="penalty_move_id" invisible="not penalty_move_id"
+                                   groups="re_base.group_re_accountant"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" readonly="state != 'requested'"/>
+                        <field name="rejection_note" invisible="not rejection_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_re_cancellation_reject_form" model="ir.ui.view">
+        <field name="name">re.cancellation.reject.form</field>
+        <field name="model">re.cancellation.reject</field>
+        <field name="arch" type="xml">
+            <form string="Reject Cancellation">
+                <group>
+                    <field name="cancellation_id" invisible="1"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_re_cancellation" model="ir.actions.act_window">
+        <field name="name">Cancellations</field>
+        <field name="res_model">re.cancellation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

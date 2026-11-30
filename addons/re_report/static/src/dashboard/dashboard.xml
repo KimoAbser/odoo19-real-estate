@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="re_report.Dashboard">
+        <div class="o_action o_re_dashboard h-100 overflow-auto p-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h2 class="mb-0">Real Estate Dashboard</h2>
+                <select class="form-select w-auto" t-on-change="onProjectChange">
+                    <option value="">All Projects</option>
+                    <t t-foreach="state.data.projects" t-as="project" t-key="project.id">
+                        <option t-att-value="project.id" t-att-selected="project.id === state.projectId" t-out="project.name"/>
+                    </t>
+                </select>
+            </div>
+
+            <div class="o_re_cards mb-3">
+                <button type="button" class="o_re_card border-top border-4 border-primary" t-on-click="() => this.openUnits('sold')">
+                    <span class="o_re_card_title">Sales Progress</span>
+                    <span class="o_re_card_value text-primary" t-out="percent(state.data.sold_percent)"/>
+                    <span class="o_re_card_sub"><span t-out="state.data.units.sold + state.data.units.delivered"/> / <span t-out="state.data.units.total"/> <span>units sold</span></span>
+                </button>
+                <button type="button" class="o_re_card border-top border-4 border-primary" t-on-click="() => this.openContracts()">
+                    <span class="o_re_card_title">Contracted Sales</span>
+                    <span class="o_re_card_value text-primary" t-out="money(state.data.sales_value)"/>
+                    <span class="o_re_card_sub"><span t-out="state.data.contract_count"/> <span>contracts</span></span>
+                </button>
+                <button type="button" class="o_re_card border-top border-4 border-success" t-on-click="() => this.openDue()">
+                    <span class="o_re_card_title">Collected of Due</span>
+                    <span class="o_re_card_value text-success" t-out="money(state.data.collected_due)"/>
+                    <span class="o_re_card_sub"><span>Collection rate</span> <span t-out="percent(state.data.collection_rate)"/></span>
+                </button>
+                <button type="button" class="o_re_card border-top border-4 border-info" t-on-click="() => this.openDue()">
+                    <span class="o_re_card_title">Due to Date</span>
+                    <span class="o_re_card_value text-info" t-out="money(state.data.due_amount)"/>
+                    <span class="o_re_card_sub"><span>All collected</span> <span t-out="money(state.data.collected_total)"/></span>
+                </button>
+                <button type="button" class="o_re_card border-top border-4 border-danger" t-on-click="() => this.openOverdue()">
+                    <span class="o_re_card_title">Overdue</span>
+                    <span class="o_re_card_value text-danger" t-out="money(state.data.overdue_amount)"/>
+                    <span class="o_re_card_sub"><span t-out="state.data.overdue_count"/> <span>installments</span></span>
+                </button>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="o_re_panel">
+                        <h4>Units</h4>
+                        <div class="o_re_tiles">
+                            <button type="button" class="o_re_tile bg-success-subtle" t-on-click="() => this.openUnits('available')">
+                                <span class="o_re_card_value" t-out="state.data.units.available"/>
+                                <span>Available</span>
+                            </button>
+                            <button type="button" class="o_re_tile bg-warning-subtle" t-on-click="() => this.openUnits('reserved')">
+                                <span class="o_re_card_value" t-out="state.data.units.reserved"/>
+                                <span>Reserved</span>
+                            </button>
+                            <button type="button" class="o_re_tile bg-danger-subtle" t-on-click="() => this.openUnits('sold')">
+                                <span class="o_re_card_value" t-out="state.data.units.sold"/>
+                                <span>Sold</span>
+                            </button>
+                            <button type="button" class="o_re_tile bg-info-subtle" t-on-click="() => this.openUnits('delivered')">
+                                <span class="o_re_card_value" t-out="state.data.units.delivered"/>
+                                <span>Delivered</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="o_re_panel">
+                        <h4>Waiting for Action</h4>
+                        <button type="button" class="o_re_line" t-on-click="() => this.openPendingReservations()">
+                            <span>Reservations waiting approval</span>
+                            <span class="badge text-bg-warning" t-out="state.data.pending_reservations"/>
+                        </button>
+                        <button type="button" class="o_re_line" t-on-click="() => this.openPendingContracts()">
+                            <span>Discounts waiting approval</span>
+                            <span class="badge text-bg-warning" t-out="state.data.pending_contracts"/>
+                        </button>
+                        <h5 class="mt-3">Reservations expiring soon</h5>
+                        <t t-foreach="state.data.expiring" t-as="item" t-key="item.id">
+                            <button type="button" class="o_re_line" t-on-click="() => this.openReservation(item.id)">
+                                <span><t t-out="item.unit"/> - <t t-out="item.customer"/></span>
+                                <span class="text-danger" t-out="item.expiry_date"/>
+                            </button>
+                        </t>
+                        <div t-if="!state.data.expiring.length" class="text-muted">Nothing is expiring.</div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="o_re_panel">
+                        <h4>Collection by Due Month</h4>
+                        <t t-foreach="state.data.monthly" t-as="row" t-key="row.month">
+                            <div class="o_re_month">
+                                <span class="o_re_month_name" t-out="row.month"/>
+                                <div class="o_re_bars">
+                                    <div class="o_re_bar bg-info" t-att-style="barWidth(row.due)"/>
+                                    <div class="o_re_bar bg-success" t-att-style="barWidth(row.collected)"/>
+                                </div>
+                                <span class="o_re_month_value">
+                                    <span t-out="money(row.collected)"/> / <span t-out="money(row.due)"/>
+                                </span>
+                            </div>
+                        </t>
+                        <div class="d-flex gap-3 mt-2">
+                            <span><i class="o_re_dot bg-info"/> <span>Due</span></span>
+                            <span><i class="o_re_dot bg-success"/> <span>Collected</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="o_re_panel table-responsive">
+                        <h4>Projects</h4>
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th class="text-end">Units</th>
+                                    <th class="text-end">Available</th>
+                                    <th class="text-end">Sold</th>
+                                    <th class="text-end">Sold %</th>
+                                    <th class="text-end">Collected</th>
+                                    <th class="text-end">Overdue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.data.project_rows" t-as="row" t-key="row.id">
+                                    <tr>
+                                        <td t-out="row.name"/>
+                                        <td class="text-end" t-out="row.units"/>
+                                        <td class="text-end" t-out="row.available"/>
+                                        <td class="text-end" t-out="row.sold"/>
+                                        <td class="text-end" t-out="percent(row.sold_percent)"/>
+                                        <td class="text-end text-success" t-out="money(row.collected)"/>
+                                        <td class="text-end text-danger" t-out="money(row.overdue)"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

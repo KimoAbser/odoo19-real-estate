@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_settings_form_finance" model="ir.ui.view">
+        <field name="name">re.settings.form.finance</field>
+        <field name="model">re.settings</field>
+        <field name="inherit_id" ref="re_base.view_re_settings_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='settings']" position="inside">
+                <group string="Collection and Cancellation" name="finance">
+                    <field name="re_fee_deducted"/>
+                    <field name="re_reminder_days"/>
+                    <field name="re_penalty_percent"/>
+                    <field name="re_penalty_basis"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

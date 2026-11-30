@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_handover_list" model="ir.ui.view">
+        <field name="name">re.handover.list</field>
+        <field name="model">re.handover</field>
+        <field name="arch" type="xml">
+            <list string="Handovers">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="unit_id"/>
+                <field name="engineer_id" widget="many2one_avatar_user"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'scheduled'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_re_handover_form" model="ir.ui.view">
+        <field name="name">re.handover.form</field>
+        <field name="model">re.handover</field>
+        <field name="arch" type="xml">
+            <form string="Handover">
+                <header>
+                    <button name="action_schedule" type="object" string="Confirm Schedule" class="btn-primary"
+                            invisible="state != 'draft' or not id" groups="re_base.group_re_engineer"/>
+                    <button name="action_done" type="object" string="Deliver Unit" class="btn-primary"
+                            invisible="state != 'scheduled'" groups="re_base.group_re_engineer"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'scheduled') or not id" groups="re_base.group_re_engineer"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="partner_id"/>
+                            <field name="unit_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="date" readonly="state in ('done', 'cancelled')"/>
+                            <field name="engineer_id" widget="many2one_avatar_user"
+                                   readonly="state in ('done', 'cancelled')"/>
+                            <field name="done_date" invisible="not done_date"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checklist" name="checklist">
+                            <field name="checklist_ids" readonly="state in ('done', 'cancelled')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="done" widget="boolean_toggle"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_re_handover" model="ir.actions.act_window">
+        <field name="name">Handovers</field>
+        <field name="res_model">re.handover</field>
+        <field name="view_mode">list,form,activity</field>
+    </record>
+
+    <record id="view_re_checklist_item_list" model="ir.ui.view">
+        <field name="name">re.checklist.item.list</field>
+        <field name="model">re.checklist.item</field>
+        <field name="arch" type="xml">
+            <list string="Checklist Items" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_re_checklist_item" model="ir.actions.act_window">
+        <field name="name">Handover Checklist</field>
+        <field name="res_model">re.checklist.item</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

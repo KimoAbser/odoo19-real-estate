@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_re_unit_generate_form" model="ir.ui.view">
+        <field name="name">re.unit.generate.form</field>
+        <field name="model">re.unit.generate</field>
+        <field name="arch" type="xml">
+            <form string="Generate Units">
+                <group>
+                    <group>
+                        <field name="building_id" options="{'no_create': True}"/>
+                        <field name="floor_from"/>
+                        <field name="floor_to"/>
+                        <field name="units_per_floor"/>
+                        <field name="unit_count"/>
+                    </group>
+                    <group>
+                        <field name="unit_type"/>
+                        <field name="bedrooms"/>
+                        <field name="area"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="base_price"/>
+                        <field name="floor_increment"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_re_unit_generate" model="ir.actions.act_window">
+        <field name="name">Generate Units</field>
+        <field name="res_model">re.unit.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

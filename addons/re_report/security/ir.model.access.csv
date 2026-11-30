@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_re_excel_report_accountant,re.excel.report accountant,model_re_excel_report,re_base.group_re_accountant,1,1,1,1
+access_re_excel_report_manager,re.excel.report manager,model_re_excel_report,re_base.group_re_sales_manager,1,1,1,1
