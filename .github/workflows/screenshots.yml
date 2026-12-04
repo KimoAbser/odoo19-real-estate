@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture:
@@ -28,8 +28,13 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
           python scripts/screenshots.py shots
-      - uses: actions/upload-artifact@v4
+      - name: Publish the images on the screenshots branch
         if: always()
-        with:
-          name: screenshots
-          path: shots
+        run: |
+          cd shots
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Demo screenshots"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots

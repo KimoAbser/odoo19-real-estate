@@ -44,7 +44,6 @@ def shot(page, name, url, wait, after=None):
     try:
         page.goto(f"{BASE}/odoo/{url}")
         page.wait_for_selector(wait, timeout=60000)
-        page.wait_for_load_state("networkidle")
         page.wait_for_timeout(1500)
         if after:
             after(page)
