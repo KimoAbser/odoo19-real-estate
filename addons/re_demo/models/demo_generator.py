@@ -17,20 +17,39 @@ PARAM = "re_demo.generated"
 PASSWORD = "demo"
 
 USERS = [
-    ("sales", "sales@demo", "منى عادل", "re_base.group_re_salesperson"),
-    ("sales2", "sales2@demo", "يوسف سامي", "re_base.group_re_salesperson"),
-    ("manager", "manager@demo", "هاني فؤاد", "re_base.group_re_sales_manager"),
-    ("accountant", "accountant@demo", "سلمى نبيل", "re_base.group_re_accountant"),
-    ("engineer", "engineer@demo", "طارق منير", "re_base.group_re_engineer"),
-    ("gm", "gm@demo", "ليلى شوقي", "re_base.group_re_general_manager"),
+    ("sales", "sales@demo", "Mona Adel", "re_base.group_re_salesperson"),
+    ("sales2", "sales2@demo", "Youssef Sami", "re_base.group_re_salesperson"),
+    ("manager", "manager@demo", "Hany Fouad", "re_base.group_re_sales_manager"),
+    ("accountant", "accountant@demo", "Salma Nabil", "re_base.group_re_accountant"),
+    ("engineer", "engineer@demo", "Tarek Mounir", "re_base.group_re_engineer"),
+    ("gm", "gm@demo", "Layla Shawky", "re_base.group_re_general_manager"),
 ]
 
 CUSTOMERS = [
-    "أحمد عبد الرحمن", "محمود السيد", "نورهان مجدي", "خالد إبراهيم", "دينا فتحي",
-    "عمرو حسني", "ريهام صلاح", "مصطفى كامل", "إيمان رشدي", "شريف وجدي",
-    "ياسمين فاروق", "حسام الدين علي", "مروة جمال", "وليد عزت", "هبة الله سمير",
-    "إسلام ماهر", "سارة عاطف", "تامر لطفي", "نجلاء حمدي", "باسم رأفت",
-    "علا شاكر", "رامي نصر", "أمل زكي", "كريم هلال",
+    "Ahmed Abdelrahman",
+    "Mahmoud Elsayed",
+    "Nourhan Magdy",
+    "Khaled Ibrahim",
+    "Dina Fathy",
+    "Amr Hosny",
+    "Reham Salah",
+    "Mostafa Kamel",
+    "Eman Roshdy",
+    "Sherif Wagdy",
+    "Yasmin Farouk",
+    "Hossam Ali",
+    "Marwa Gamal",
+    "Walid Ezzat",
+    "Heba Samir",
+    "Islam Maher",
+    "Sara Atef",
+    "Tamer Lotfy",
+    "Naglaa Hamdy",
+    "Bassem Raafat",
+    "Alaa Shaker",
+    "Ramy Nasr",
+    "Amal Zaki",
+    "Karim Helal",
 ]
 
 
@@ -179,7 +198,7 @@ class ReDemoGenerator(models.AbstractModel):
                 "generic_coa", company, install_demo=False
             )
         values = {
-            "name": "النيل للتطوير العقاري (Demo)",
+            "name": "Nile Development (Demo)",
             "re_default_reservation_fee": 20000.0,
         }
         has_entries = self.env["account.move.line"].sudo().search_count(
@@ -192,8 +211,7 @@ class ReDemoGenerator(models.AbstractModel):
 
     @api.model
     def _create_users(self):
-        installed = dict(self.env["res.lang"].get_installed())
-        lang = "ar_001" if "ar_001" in installed else self.env.lang
+        lang = self.env.lang
         users = {}
         for key, login, name, group in USERS:
             user = self.env["res.users"].with_context(no_reset_password=True).create({
@@ -211,10 +229,10 @@ class ReDemoGenerator(models.AbstractModel):
     def _create_plans(self):
         Plan = self.env["re.payment.plan"]
         data = {
-            "long": ("مقدم 10% وأقساط ربع سنوية على 6 سنين", 10, 24, 3, 10),
-            "monthly": ("مقدم 15% وأقساط شهرية على 4 سنين", 15, 48, 1, 10),
-            "short": ("مقدم 40% و4 أقساط", 40, 4, 3, 10),
-            "cash": ("كاش", 100, 0, 1, 0),
+            "long": ("10% down, quarterly over 6 years", 10, 24, 3, 10),
+            "monthly": ("15% down, monthly over 4 years", 15, 48, 1, 10),
+            "short": ("40% down, 4 installments", 40, 4, 3, 10),
+            "cash": ("Cash", 100, 0, 1, 0),
         }
         return {
             key: Plan.create({
@@ -230,11 +248,11 @@ class ReDemoGenerator(models.AbstractModel):
     @api.model
     def _create_projects(self):
         projects = [
-            ("NH", "أبراج النيل", "المعادي", [("A", "مبنى A"), ("B", "مبنى B")],
+            ("NH", "Nile Towers", "Maadi", [("A", "Building A"), ("B", "Building B")],
              "apartment", 125.0, 2400000.0, 60000.0),
-            ("PV", "بالم فيو", "الشيخ زايد", [("A", "عمارة 1"), ("B", "عمارة 2")],
+            ("PV", "Palm View", "Sheikh Zayed", [("A", "Block 1"), ("B", "Block 2")],
              "apartment", 160.0, 3500000.0, 90000.0),
-            ("DT", "داون تاون مول", "التجمع الخامس", [("M", "المول")],
+            ("DT", "Downtown Mall", "New Cairo", [("M", "Mall")],
              "shop", 65.0, 3000000.0, 150000.0),
         ]
         units = {}

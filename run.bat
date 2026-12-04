@@ -24,8 +24,8 @@ docker compose up -d --wait db
 if errorlevel 1 goto :fail
 docker compose stop odoo >nul 2>&1
 
-echo [2/5] Installing accounting and the Arabic language (a few minutes)
-docker compose run --rm -T odoo odoo -d %DB% --stop-after-init -i account --load-language=ar_001 >> logs\install.log 2>&1
+echo [2/5] Installing accounting (a few minutes)
+docker compose run --rm -T odoo odoo -d %DB% --stop-after-init -i account >> logs\install.log 2>&1
 if errorlevel 1 goto :fail
 
 echo [3/5] Installing the real estate modules

@@ -21,8 +21,8 @@ echo "[1/5] Starting PostgreSQL (the first run downloads the images)"
 docker compose pull --policy missing
 docker compose up -d --wait db
 docker compose stop odoo > /dev/null 2>&1 || true
-echo "[2/5] Installing accounting and the Arabic language"
-install -i account --load-language=ar_001 || fail
+echo "[2/5] Installing accounting"
+install -i account || fail
 echo "[3/5] Installing the real estate modules"
 install -i re_report || fail
 echo "[4/5] Creating the demo data"

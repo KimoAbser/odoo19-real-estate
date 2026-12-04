@@ -1,8 +1,8 @@
 # Odoo 19 Real Estate Development Management
 
 Sales, collection and handover management for property developers selling units
-on installment plans. Built for Odoo 19 Community, with an Arabic and English
-interface.
+on installment plans. Built for Odoo 19 Community, with an English interface
+and bilingual (Arabic / English) printed documents.
 
 > Portfolio project. All demo companies, people, projects and figures are fictional.
 
