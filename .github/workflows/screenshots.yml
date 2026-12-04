@@ -1,0 +1,35 @@
+name: screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the demo system
+        run: |
+          docker compose pull --policy missing
+          docker compose up -d --wait db
+          docker compose stop odoo || true
+          for modules in account re_report re_demo; do
+            docker compose run --rm -T odoo odoo -d realestate --stop-after-init -i $modules
+          done
+          docker compose up -d odoo
+          until curl -sf http://localhost:8069/web/login > /dev/null; do sleep 3; done
+      - name: Capture screenshots
+        run: |
+          sudo apt-get install -y -q poppler-utils
+          pip install playwright
+          playwright install --with-deps chromium
+          python scripts/screenshots.py shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots
